@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Packages - Tripzza Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/admin-theme.css">
+    <style>
+        :root {
+            --app-orange: #ff6b00;
+            --app-black: #111111;
+            --app-gray: #f8fafc;
+            --app-gray-dark: #334155;
+            --app-white: #ffffff;
+            --app-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--app-gray);
+            color: var(--app-black);
+            padding-top: 0 !important;
+        }
+
+        .manage-container {
+            padding: 2.5rem;
+            max-width: 1400px;
+        }
+
+        .page-header {
+            margin-bottom: 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .page-header h2 {
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: var(--app-black);
+            margin: 0;
+            position: relative;
+        }
+
+        .page-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 4px;
+            background: var(--app-orange);
+            border-radius: 2px;
+        }
+
+        /* Segmented Control Tabs */
+        .premium-nav-tabs {
+            background: #e2e8f0;
+            padding: 6px;
+            border-radius: 14px;
+            display: inline-flex;
+            border: none;
+            margin-bottom: 2rem;
+        }
+
+        .premium-nav-tabs .nav-link {
+            border: none !important;
+            border-radius: 10px !important;
+            color: var(--app-gray-dark) !important;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 10px 24px !important;
+            transition: var(--transition);
+        }
+
+        .premium-nav-tabs .nav-link.active {
+            background: var(--app-white) !important;
+            color: var(--app-orange) !important;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+        }
+
+        /* Glass / Premium Cards */
+        .glass-card {
+            background: var(--app-white);
+            border: 1px solid rgba(0, 0, 0, 0.03);
+            border-radius: 24px !important;
+            box-shadow: var(--app-shadow);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .section-divider {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin: 2.5rem 0 1.5rem 0;
+        }
+
+        .section-divider h6 {
+            color: var(--app-black);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.8rem;
+            margin: 0;
+            white-space: nowrap;
+        }
+
+        .section-divider .line {
+            height: 1px;
+            background: #e2e8f0;
+            flex-grow: 1;
+        }
+
+        /* Form Styling */
+        .form-label {
+            font-weight: 600;
+            font-size: 0.82rem;
+            color: var(--app-gray-dark);
+            margin-bottom: 0.6rem;
+        }
+
+        .form-control,
+        .form-select {
+            border: 1.5px solid #eef2f6;
+            border-radius: 12px;
+            padding: 0.75rem 1rem;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            background-color: #fcfdfe;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--app-orange);
+            box-shadow: 0 0 0 4px rgba(255, 107, 0, 0.1);
+            background-color: var(--app-white);
+        }
+
+        .input-group-text {
+            background-color: #f1f5f9;
+            border: 1.5px solid #eef2f6;
+            border-right: none;
+            border-radius: 12px 0 0 12px;
+            color: var(--app-gray-dark);
+            font-weight: 700;
+        }
+
+        .input-group .form-control {
+            border-radius: 0 12px 12px 0;
+        }
+
+        /* Buttons */
+        .btn-premium-dark {
+            background: var(--app-black);
+            color: var(--app-white);
+            border: none;
+            border-radius: 14px;
+            padding: 12px 30px;
+            font-weight: 700;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-premium-dark:hover {
+            background: var(--app-orange);
+            color: var(--app-white);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 107, 0, 0.2);
+        }
+
+        .btn-premium-light {
+            background: #f1f5f9;
+            color: var(--app-gray-dark);
+            border: none;
+            border-radius: 14px;
+            padding: 12px 30px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn-premium-light:hover {
+            background: #e2e8f0;
+            color: var(--app-black);
+        }
+
+        /* Custom Checkbox */
+        .form-check-input:checked {
+            background-color: var(--app-orange);
+            border-color: var(--app-orange);
+        }
+
+        /* Package List Styling */
+        .pkg-list-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+        }
+
+        .modern-table thead th {
+            background: var(--app-gray);
+            border: none;
+            color: var(--app-gray-dark);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            padding: 1.25rem 1rem;
+        }
+
+        .modern-table tbody td {
+            padding: 1.5rem 1rem;
+            border-bottom: 1px solid #f1f5f9;
+            vertical-align: middle;
+        }
+
+        .pkg-img-preview {
+            width: 70px;
+            height: 50px;
+            border-radius: 12px;
+            object-fit: cover;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .status-badge {
+            padding: 6px 14px;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .status-active {
+            background: #fffaf0;
+            color: var(--brand-orange);
+        }
+
+        .status-inactive {
+            background: #f1f5f9;
+            color: #64748b;
+        }
+
+        .action-btn-group {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-action {
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            border: none;
+            transition: var(--transition);
+        }
+
+        .btn-edit {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        .btn-edit:hover {
+            background: var(--brand-orange);
+            color: #fff;
+        }
+
+        .btn-delete {
+            background: #fff1f2;
+            color: #e11d48;
+        }
+
+        .btn-delete:hover {
+            background: var(--brand-black);
+            color: #fff;
+        }
+
+        .quick-stat {
+            background: var(--app-white);
+            padding: 1.5rem;
+            border-radius: 20px;
+            border: 1px solid #eef2f6;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .quick-stat i {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 107, 0, 0.1);
+            color: var(--app-orange);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            font-size: 1.25rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="d-flex">
+        <!-- Sidebar -->
+        <div id="sidebar-container"></div>
+
+        <!-- Main Content -->
+        <div class="flex-grow-1 manage-container">
+            <div class="page-header">
+                <h2>Manage Packages</h2>
+                <div class="d-flex gap-3">
+                    <div class="quick-stat">
+                        <i class="fas fa-box"></i>
+                        <div>
+                            <div class="small text-muted fw-bold text-uppercase" style="font-size: 0.65rem;">Total
+                                Content</div>
+                            <div class="fw-bold" id="totalPkgsCount">--</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="nav premium-nav-tabs" id="packageTabs">
+                <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#addPackage">Add New
+                    Package</button>
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#viewPackages">Inventory View</button>
+            </nav>
+
+            <div class="tab-content">
+                <!-- Add Package Tab -->
+                <div class="tab-pane fade show active" id="addPackage">
+                    <div class="card glass-card">
+                        <div class="card-body p-5">
+                            <form id="addPackageForm">
+                                <div class="row g-4">
+                                    <!-- SECTION 1 -->
+                                    <div class="col-12">
+                                        <div class="section-divider">
+                                            <h6>General Information</h6>
+                                            <div class="line"></div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Package Name *</label>
+                                        <input type="text" class="form-control" id="pkgName" required
+                                            placeholder="e.g. Royal Rajasthan Tour">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label">Category</label>
+                                        <select class="form-select" id="pkgCategory">
+                                            <option value="International">International</option>
+                                            <option value="Domestic">Domestic</option>
+                                            <option value="Weekend Header">Weekend Header</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label">Type</label>
+                                        <select class="form-select" id="pkgType">
+                                            <option value="Family">Family</option>
+                                            <option value="Honeymoon">Honeymoon</option>
+                                            <option value="Adventure">Adventure</option>
+                                            <option value="Solo">Solo</option>
+                                            <option value="Religious">Religious</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label">Destination City *</label>
+                                        <input type="text" class="form-control" id="pkgCity" required
+                                            placeholder="e.g. Jaipur">
+                                    </div>
+                                    <div class="col-md-8">
+                                        <label class="form-label">Cover Image URL</label>
+                                        <input type="url" class="form-control" id="pkgImage"
+                                            placeholder="https://source.unsplash.com/...">
+                                    </div>
+
+                                    <!-- SECTION 2 -->
+                                    <div class="col-12">
+                                        <div class="section-divider">
+                                            <h6>Pricing & Logistics</h6>
+                                            <div class="line"></div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label">Base Rate (Per Person) *</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text">₹</span>
+                                            <input type="number" class="form-control" id="pkgPrice" required min="0"
+                                                placeholder="0.00">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <label class="form-label">Days</label>
+                                        <input type="number" class="form-control" id="pkgDays" value="3">
+                                    </div>
+                                    <div class="col-md-2">
+                                        <label class="form-label">Nights</label>
+                                        <input type="number" class="form-control" id="pkgNights" value="2">
+                                    </div>
+                                    <div class="col-md-2">
+                                        <label class="form-label">Hotel Class</label>
+                                        <select class="form-select" id="pkgHotelStars">
+                                            <option value="3">3 Star</option>
+                                            <option value="4">4 Star</option>
+                                            <option value="5">5 Star</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-2 d-flex align-items-end">
+                                        <div class="form-check form-switch mb-2">
+                                            <input class="form-check-input" type="checkbox" id="pkgActive" checked>
+                                            <label class="form-check-label fw-bold" for="pkgActive">Active
+                                                Status</label>
+                                        </div>
+                                    </div>
+
+                                    <!-- SECTION 3 -->
+                                    <div class="col-12">
+                                        <div class="section-divider">
+                                            <h6>Primary Accommodation</h6>
+                                            <div class="line"></div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Property Name</label>
+                                        <input type="text" class="form-control" id="hotelName" placeholder="Hotel Name">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label">Property City</label>
+                                        <input type="text" class="form-control" id="hotelCity">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label">Allocated Rooms</label>
+                                        <input type="number" class="form-control" id="hotelRooms" value="10">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label">Room Category</label>
+                                        <input type="text" class="form-control" id="hotelRoomType" value="Deluxe Room">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label">Meal Plan Description</label>
+                                        <input type="text" class="form-control" id="hotelMealPlan"
+                                            value="Breakfast Included">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label">Property Image URL</label>
+                                        <input type="url" class="form-control" id="hotelImg">
+                                    </div>
+                                    <div class="col-md-12">
+                                        <label class="form-label">Special In-Hotel Mentions</label>
+                                        <input type="text" class="form-control" id="hotelExReq"
+                                            placeholder="e.g. Rooftop pool access, Spa discounts">
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label">Property Brief</label>
+                                        <textarea class="form-control" id="hotelDetails" rows="2"
+                                            placeholder="Tell users about the stay..."></textarea>
+                                    </div>
+
+                                    <!-- SECTION 4 -->
+                                    <div class="col-12">
+                                        <div class="section-divider">
+                                            <h6>Package Experience</h6>
+                                            <div class="line"></div>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label">Detailed Trip Highlights & Notes</label>
+                                        <textarea class="form-control" id="pkgDesc" rows="4"
+                                            placeholder="What makes this package special?"></textarea>
+                                    </div>
+
+                                    <div class="col-12 mt-5 py-4 border-top d-flex justify-content-end gap-3">
+                                        <button type="reset" class="btn btn-premium-light px-4">Discard Changes</button>
+                                        <button type="submit" class="btn btn-premium-dark px-5 shadow-sm">
+                                            <i class="fas fa-check-circle"></i> Publish Package
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- View Packages Tab -->
+                <div class="tab-pane fade" id="viewPackages">
+                    <div class="card glass-card">
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table modern-table table-hover align-middle mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>Property</th>
+                                            <th>Package Catalog</th>
+                                            <th>Route/City</th>
+                                            <th>Unit Price</th>
+                                            <th>Status</th>
+                                            <th class="text-end pe-4">Manage</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="packagesTableBody">
+                                        <!-- JS will populate with premium rows -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../../assets/js/supabaseClient.js"></script>
+    <script src="../../assets/js/layout-engine.js"></script>
+    <script src="../../assets/js/script.js"></script>
+    <script src="../../assets/js/admin/sidebar.js"></script>
+    <script src="../../assets/js/admin/packages.js"></script>
+    <script>
+        function logoutAdmin() {
+            localStorage.removeItem('tripzaa_current_user');
+            window.location.href = '../../html/login.html';
+        }
+    </script>
+</body>
+
+</html>

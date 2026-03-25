@@ -1,0 +1,323 @@
+/* CSS for Packages Page - Modern Redesign (Airbnb Style) */
+
+:root {
+    --primary-color: #2276E3;
+    --royal-blue: #0A5ED7;
+    --ocean-blue: #0492C7;
+    --adbhut-orange: #FF6700;
+}
+
+body {
+    background-color: #f7f9fb;
+    color: #222;
+}
+
+/* --- TOP SEARCH BAR --- */
+.top-search-bar {
+    z-index: 1020;
+    transition: all 0.3s ease;
+    padding: 1.5rem 0 !important;
+    background: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(10px);
+}
+
+.search-pill {
+    transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+    cursor: pointer;
+    border-color: #e2e8f0 !important;
+    padding: 0.5rem 1rem !important;
+}
+
+.search-pill:hover {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08) !important;
+    border-color: #cbd5e1 !important;
+    transform: scale(1.01);
+}
+
+.search-pill input {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #1e293b;
+}
+
+.search-pill input::placeholder {
+    color: #94a3b8;
+}
+
+/* --- SIDEBAR FILTERS (Advanced Accordion) --- */
+.sticky-top-custom {
+    position: sticky;
+    top: 80px;
+    z-index: 1010;
+}
+
+.filters-sidebar {
+    background: white;
+    padding: 24px;
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    border: 1px solid #f1f5f9;
+}
+
+.custom-filter-accordion .accordion-item {
+    border: none;
+    border-bottom: 1px solid #f1f5f9 !important;
+    background: transparent;
+}
+
+.custom-filter-accordion .accordion-button {
+    padding: 18px 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #334155;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.custom-filter-accordion .accordion-button::after {
+    background-size: 1rem;
+    transition: transform 0.3s ease;
+}
+
+.custom-filter-accordion .accordion-button:not(.collapsed) {
+    color: #222;
+}
+
+.custom-filter-accordion .accordion-body {
+    padding: 0 0 20px 0;
+}
+
+.custom-filter-accordion .form-check-label {
+    font-size: 0.9rem;
+    color: #4a4a4a;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.custom-filter-accordion .form-check-input:checked+.form-check-label {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.custom-filter-accordion .form-check-input {
+    cursor: pointer;
+}
+
+/* --- MAIN GRID & CARDS --- */
+.packages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+@media (min-width: 1400px) {
+    .packages-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.package-card {
+    border: none !important;
+    background: transparent !important;
+    transition: all 0.3s ease;
+}
+
+.package-card .card-img-container {
+    height: 250px;
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    margin-bottom: 12px;
+}
+
+.package-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.package-card:hover img {
+    transform: scale(1.05);
+}
+
+/* --- VERTICAL PACKAGE CARD (NEW STYLE) --- */
+.package-card-v2 {
+    transition: all 0.3s ease;
+    background: white;
+}
+
+.package-card-v2:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1) !important;
+}
+
+.card-badge-v2 {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 4px 12px;
+    border-radius: 6px;
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 700;
+    z-index: 10;
+}
+
+.btn-book-v2 {
+    background: #FF6700;
+    /* Tripzaa Orange */
+    background: linear-gradient(135deg, #FF6700 0%, #FF8C00 100%);
+    color: white;
+    border: none;
+    transition: all 0.2s ease;
+}
+
+.btn-book-v2:hover {
+    background: #e65c00;
+    color: white;
+    box-shadow: 0 4px 12px rgba(255, 103, 0, 0.3);
+}
+
+.btn-itinerary-v2 {
+    background: #f8fbff;
+    color: #222;
+    border: 1px solid #d0e4ff;
+    transition: all 0.2s ease;
+}
+
+.btn-itinerary-v2:hover {
+    background: #e9f2ff;
+    border-color: #0d6efd;
+    color: #0d6efd;
+}
+
+/* Vertical Package Card V2 Refinements */
+.package-card-v2 .card-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #1a202c;
+    flex: 1;
+}
+
+.duration-badge-outline {
+    border: 1.5px solid #2276E3;
+    color: #2276E3;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+}
+
+.inclusions-grid-v3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 12px;
+}
+
+.inclusion-item {
+    font-size: 0.8rem;
+    color: #4a5568;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.inclusion-item i {
+    font-size: 0.35rem;
+    /* Small dot */
+    color: #cbd5e0;
+}
+
+.sightseeing-line-v3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #0891b2;
+    /* Teal/Cyan */
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.sightseeing-line-v3 i {
+    font-size: 0.8rem;
+}
+
+.package-card-v2 hr {
+    margin: 12px 0;
+    border-color: #edf2f7;
+    opacity: 1;
+}
+
+.package-card .location-info,
+.package-card .duration {
+    font-size: 0.85rem;
+    color: #717171;
+}
+
+.package-card .rating-info {
+    color: #222;
+}
+
+/* Animations */
+.pagination-modern {
+    list-style: none;
+    padding-left: 0;
+    display: flex;
+    gap: 8px;
+}
+
+.pagination-modern .page-link {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50% !important;
+    border: 1px solid #e2e8f0;
+    color: #64748b;
+    background: white;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.pagination-modern .page-item.active .page-link {
+    background: #0f172a;
+    border-color: #0f172a;
+    color: white;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
+}
+
+.pagination-modern .page-link:hover:not(.active) {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+    color: #0f172a;
+    transform: translateY(-2px);
+}
+
+/* Animations */
+.fade-in {
+    animation: fadeIn 0.4s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive Hide */
+@media (max-width: 991px) {
+    .top-search-bar {
+        padding: 10px 0;
+    }
+}

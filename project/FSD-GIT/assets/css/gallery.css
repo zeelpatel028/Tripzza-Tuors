@@ -1,0 +1,240 @@
+:root {
+    --dribbble-pink: #ea4c89;
+    --dribbble-text: #0d0c22;
+    --dribbble-gray: #6e6d7a;
+    --dribbble-bg: #f8f9fa;
+    --card-radius: 12px;
+}
+
+body {
+    font-family: 'Haas Grot Text R Web', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background-color: #fff;
+    color: var(--dribbble-text);
+    padding-top: 100px;
+}
+
+.gallery-page-wrapper {
+    padding-top: 40px;
+    padding-bottom: 80px;
+}
+
+/* --- Pill Filters --- */
+.filter-pill {
+    background: transparent;
+    border: none;
+    color: var(--dribbble-gray);
+    font-weight: 600;
+    font-size: 14px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.filter-pill:hover {
+    color: var(--dribbble-text);
+}
+
+.filter-pill.active {
+    background: rgba(13, 11, 34, 0.05);
+    color: var(--dribbble-text);
+}
+
+/* --- Search Pill --- */
+.search-pill {
+    background: #f3f3f4;
+    border-radius: 8px;
+    border: none;
+    width: 100%;
+    transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-pill:focus-within {
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(234, 76, 137, 0.1);
+    outline: 1px solid rgba(234, 76, 137, 0.4);
+}
+
+.search-pill input::placeholder {
+    color: #9e9ead;
+    font-size: 14px;
+}
+
+/* --- Dribbble Cards --- */
+.dribbble-card {
+    margin-bottom: 12px;
+}
+
+.card-figure {
+    position: relative;
+    border-radius: var(--card-radius);
+    overflow: hidden;
+    aspect-ratio: 4/3;
+    background: #f3f3f4;
+}
+
+.card-figure img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.3s ease;
+}
+
+.card-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, transparent 60%, rgba(0, 0, 0, 0.5));
+    display: flex;
+    align-items: flex-end;
+    padding: 20px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.card-figure:hover .card-overlay {
+    opacity: 1;
+}
+
+.card-overlay h5 {
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* User Info Bar */
+.card-user-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 4px;
+}
+
+.user-details {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: var(--dribbble-text);
+}
+
+.user-avatar {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #ddd;
+    object-fit: cover;
+}
+
+.user-name {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.badge-pro {
+    background: #ccc;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 4px;
+    border-radius: 3px;
+    text-decoration: none;
+}
+
+.badge-pro:hover {
+    background: var(--dribbble-pink);
+    color: #fff;
+}
+
+/* Stats */
+.card-stats {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--dribbble-gray);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.stat-item:hover {
+    color: var(--dribbble-pink);
+}
+
+.stat-item i {
+    font-size: 14px;
+}
+
+/* Like Button on Overlay */
+.card-actions {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: flex;
+    gap: 8px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 10;
+}
+
+.card-figure:hover .card-actions {
+    opacity: 1;
+}
+
+.action-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    background: #fff;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--dribbble-gray);
+    transition: all 0.2s ease;
+}
+
+.action-btn:hover {
+    color: var(--dribbble-pink);
+}
+
+/* Pagination Minimal */
+.pagination-minimal .page-link {
+    border: none;
+    background: #f3f3f4;
+    color: var(--dribbble-gray);
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-weight: 600;
+}
+
+.pagination-minimal .page-link:hover {
+    background: #e7e7e9;
+    color: var(--dribbble-text);
+}
+
+.pagination-minimal .active .page-link {
+    background: var(--dribbble-text);
+    color: #fff;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .search-pill {
+        width: 100%;
+    }
+
+    .search-pill:focus-within {
+        width: 100%;
+    }
+}

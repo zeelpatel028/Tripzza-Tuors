@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>My Bookings | Tripzaa Tours</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- jsPDF and AutoTable -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.1/jspdf.plugin.autotable.min.js"></script>
+    <!-- html2pdf for Premium Layouts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/profile.css"> <!-- Reusing Profile Styling -->
+    <link rel="stylesheet" href="../assets/css/myBooking.css">
+    <link rel="stylesheet" href="../assets/css/admin-deepdive-modal.css">
+    <style>
+        .booking-card {
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            /* Reduced padding for compact look */
+            margin-bottom: 15px;
+            border: 1px solid #f0f0f0;
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+        }
+
+        .booking-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .booking-img-wrapper {
+            width: 80px;
+            /* Reduced size */
+            height: 80px;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .booking-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .status-badge {
+            /* Positioned relative in new layout or absolute top-right */
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 20px;
+            text-transform: uppercase;
+        }
+
+        .pkg-type-badge {
+            font-size: 0.7rem;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .booking-divider {
+            border-top: 1px dashed #eee;
+            margin: 12px 0;
+        }
+
+        .booking-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price-tag {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--brand-orange);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-up {
+            animation: fadeInUp 0.5s ease forwards;
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        :root {
+            --brand-orange: #FF6700;
+            --brand-orange-hover: #e65c00;
+        }
+
+        .text-orange {
+            color: var(--brand-orange) !important;
+        }
+
+        .bg-orange {
+            background-color: var(--brand-orange) !important;
+            color: white;
+        }
+
+        .btn-orange {
+            background-color: var(--brand-orange);
+            border-color: var(--brand-orange);
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .btn-orange:hover {
+            background-color: var(--brand-orange-hover);
+            border-color: var(--brand-orange-hover);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 103, 0, 0.3);
+        }
+
+        .btn-outline-orange {
+            color: var(--brand-orange);
+            border-color: var(--brand-orange);
+            background: transparent;
+        }
+
+        .btn-outline-orange:hover {
+            background-color: var(--brand-orange);
+            color: white;
+        }
+
+        .spinner-border.text-primary {
+            color: var(--brand-orange) !important;
+        }
+
+        .price-summary-box {
+            background-color: #f8f9fa;
+            border-radius: 12px;
+            padding: 15px;
+            font-size: 0.85rem;
+            color: #6c757d;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .summary-row.total {
+            border-top: 1px dashed #dee2e6;
+            margin-top: 8px;
+            padding-top: 8px;
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--bs-dark);
+        }
+
+        /* Responsive override for card columns */
+        @media (max-width: 768px) {
+            .booking-card .row {
+                flex-direction: column;
+            }
+
+            .price-summary-box {
+                margin-top: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <div id="navbar-container"></div>
+
+    <!-- Header Section (Profile Style) -->
+    <div class="profile-header-bg">
+        <a href="../index.html" class="back-btn"><i class="fas fa-arrow-left"></i></a>
+        <i class="fas fa-plane-departure header-illustration"
+            style="font-size: 8rem; color: rgba(255,255,255,0.2);"></i>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container profile-content-container">
+
+        <!-- Floating Profile Card -->
+        <div class="profile-card-floating">
+            <div class="profile-avatar-large" id="sidebarAvatar">U</div>
+            <h3 class="profile-name" id="sidebarName">Loading...</h3>
+            <p class="profile-role" id="sidebarEmail">user@example.com</p>
+
+            <div class="stats-row">
+                <div class="stat-item">
+                    <span class="stat-val" id="bookingCount">0</span>
+                    <span class="stat-label">Total Trips</span>
+                </div>
+            </div>
+        </div>
+
+        <h4 class="section-label">My Booking History</h4>
+
+        <!-- Bookings Container -->
+        <div id="bookingsTableBody">
+            <!-- Loading State -->
+            <div class="text-center py-5">
+                <div class="spinner-border text-orange"></div>
+                <p class="mt-2 text-muted">Fetching your trips...</p>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- PAYMENT MODAL (Redesigned - Checkout UI) -->
+    <div class="modal fade" id="paymentModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-xl">
+            <div class="modal-content rounded-4 border-0 shadow-lg overflow-hidden">
+                <div class="modal-body p-0">
+                    <div class="row g-0">
+                        <!-- LEFT COLUMN: Order Summary -->
+                        <div class="col-lg-5 bg-light p-4 p-md-5 border-end">
+                            <h4 class="fw-bold mb-4">Order Summary</h4>
+
+                            <!-- Product Item -->
+                            <div class="card border-0 shadow-sm rounded-4 mb-4">
+                                <div class="card-body p-3 d-flex align-items-center gap-3">
+                                    <div class="booking-img-wrapper" style="width: 80px; height: 80px;">
+                                        <img id="pay-summary-img"
+                                            src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=2021&auto=format&fit=crop"
+                                            alt="Package" class="rounded-3 w-100 h-100 object-fit-cover">
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <h6 class="fw-bold mb-1" id="pay-pkg-name">Package Name</h6>
+                                        <small class="text-muted d-block mb-1" id="pay-pkg-city">Location</small>
+                                        <small class="text-muted" id="pay-ref-badge">REF: -</small>
+                                    </div>
+                                    <div class="fw-bold fs-5">₹<span id="pay-item-price">0</span></div>
+                                </div>
+                            </div>
+
+                            <!-- Breakdown -->
+                            <div class="border-top pt-4">
+                                <div class="d-flex justify-content-between mb-2 text-muted">
+                                    <span>Base Amount</span>
+                                    <span>₹<span id="pay-base-amount">0</span></span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2 text-muted">
+                                    <span>Taxes & Fees (5%)</span>
+                                    <span>₹<span id="pay-tax-amount">0</span></span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2 text-success">
+                                    <span>Total Discount</span>
+                                    <span>-₹<span id="pay-discount-amount">0</span></span>
+                                </div>
+                                <hr class="my-3">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="fw-bold fs-5">BILL TOTAL</span>
+                                    <span class="fw-bold fs-4 text-dark">₹<span id="pay-total-amount">0</span></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- RIGHT COLUMN: Payment Form -->
+                        <div class="col-lg-7 p-4 p-md-5 bg-white">
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <h4 class="fw-bold mb-0">Checkout</h4>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+
+                            <!-- Billing Info -->
+                            <div class="mb-4">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <h6 class="fw-bold text-muted text-uppercase small">Billing To</h6>
+                                    <!-- <a href="#" class="text-orange small text-decoration-none fw-bold">Change</a> -->
+                                </div>
+                                <div class="p-3 bg-light rounded-3 border d-flex gap-3 align-items-center">
+                                    <div class="bg-white p-2 rounded-circle shadow-sm text-orange">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <div>
+                                        <div class="fw-bold text-dark" id="pay-user-name">User Name</div>
+                                        <div class="small text-muted" id="pay-user-email">email@example.com</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Payment Method Toggle -->
+                            <div class="mb-4">
+                                <h6 class="fw-bold text-muted text-uppercase small mb-3">Payment Method</h6>
+                                <div class="row g-3">
+                                    <div class="col-6">
+                                        <input type="radio" class="btn-check" name="payment_method_ui" id="pm_card"
+                                            value="Card" checked onchange="togglePaymentUI('Card')">
+                                        <label
+                                            class="btn btn-outline-light text-dark w-100 p-3 border rounded-3 d-flex align-items-center gap-3 text-start h-100 position-relative"
+                                            for="pm_card">
+                                            <i class="fas fa-credit-card text-orange fs-4"></i>
+                                            <div>
+                                                <span class="d-block fw-bold small">Debit / Credit Card</span>
+                                            </div>
+                                            <!-- Checkmark -->
+                                            <i
+                                                class="fas fa-check-circle text-orange position-absolute top-50 end-0 translate-middle-y me-3 check-icon"></i>
+                                        </label>
+                                    </div>
+                                    <div class="col-6">
+                                        <input type="radio" class="btn-check" name="payment_method_ui" id="pm_upi"
+                                            value="UPI" onchange="togglePaymentUI('UPI')">
+                                        <label
+                                            class="btn btn-outline-light text-dark w-100 p-3 border rounded-3 d-flex align-items-center gap-3 text-start h-100 position-relative"
+                                            for="pm_upi">
+                                            <i class="fas fa-mobile-alt text-success fs-4"></i>
+                                            <div>
+                                                <span class="d-block fw-bold small">UPI / Wallet</span>
+                                            </div>
+                                            <i class="fas fa-check-circle text-orange position-absolute top-50 end-0 translate-middle-y me-3 check-icon"
+                                                style="display:none;"></i>
+                                        </label>
+                                    </div>
+                                </div>
+                                <!-- Hidden Select for Compatibility with existing JS -->
+                                <select id="paymentMethodSelect" class="d-none">
+                                    <option value="Card">Card</option>
+                                    <option value="UPI">UPI</option>
+                                </select>
+                            </div>
+
+                            <!-- CARD FORM -->
+                            <div id="ui-card-form" class="payment-ui-section animate-fade-in">
+                                <h6 class="fw-bold text-muted text-uppercase small mb-3">Card Details</h6>
+                                <div id="field-card">
+                                    <div class="mb-3">
+                                        <label class="form-label small fw-bold text-secondary">Name On Card</label>
+                                        <input type="text"
+                                            class="form-control form-control-lg fs-6 rounded-3 bg-light border-0"
+                                            placeholder="e.g. John Doe">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label small fw-bold text-secondary">Card Number</label>
+                                        <div class="position-relative">
+                                            <input type="text"
+                                                class="form-control form-control-lg fs-6 rounded-3 bg-light border-0"
+                                                placeholder="0000 0000 0000 0000">
+                                            <i
+                                                class="fab fa-cc-visa position-absolute top-50 end-0 translate-middle-y me-3 fs-3 text-secondary opacity-50"></i>
+                                        </div>
+                                    </div>
+                                    <div class="row g-3">
+                                        <div class="col-6">
+                                            <label class="form-label small fw-bold text-secondary">Valid On</label>
+                                            <input type="text"
+                                                class="form-control form-control-lg fs-6 rounded-3 bg-light border-0"
+                                                placeholder="MM / YY">
+                                        </div>
+                                        <div class="col-6">
+                                            <label class="form-label small fw-bold text-secondary">CVV Code</label>
+                                            <div class="position-relative">
+                                                <input type="password"
+                                                    class="form-control form-control-lg fs-6 rounded-3 bg-light border-0"
+                                                    placeholder="***">
+                                                <i class="fas fa-info-circle position-absolute top-50 end-0 translate-middle-y me-3 text-secondary opacity-50"
+                                                    title="3 digits on back"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-check mt-3">
+                                        <input class="form-check-input bg-orange border-orange" type="checkbox" checked
+                                            id="saveCard">
+                                        <label class="form-check-label small text-muted" for="saveCard">
+                                            Securely save this card for a faster checkout next time
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- UPI FORM -->
+                            <div id="ui-upi-form" class="payment-ui-section animate-fade-in d-none">
+                                <h6 class="fw-bold text-muted text-uppercase small mb-3">UPI Details</h6>
+                                <div id="field-upi"> <!-- Reusing ID for JS compatibility -->
+                                    <div class="mb-3">
+                                        <label class="form-label small fw-bold text-secondary">UPI ID</label>
+                                        <div class="position-relative">
+                                            <span
+                                                class="position-absolute top-50 start-0 translate-middle-y ms-3 text-muted">@</span>
+                                            <input type="text"
+                                                class="form-control form-control-lg fs-6 rounded-3 bg-light border-0 ps-4"
+                                                placeholder="username@upi">
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label small fw-bold text-secondary">UPI PIN</label>
+                                        <div class="position-relative">
+                                            <input type="password" id="upi-pin-input"
+                                                class="form-control form-control-lg fs-6 rounded-3 bg-light border-0"
+                                                placeholder="Enter 4 or 6 digit PIN" maxlength="6">
+                                            <i
+                                                class="fas fa-lock position-absolute top-50 end-0 translate-middle-y me-3 text-secondary opacity-50"></i>
+                                        </div>
+                                    </div>
+                                    <p class="small text-muted mt-2"><i class="fas fa-shield-alt text-success me-1"></i>
+                                        Securely processed by your bank.</p>
+                                </div>
+                            </div>
+
+                            <!-- Pay Button -->
+                            <button class="btn btn-orange w-100 py-3 fw-bold mt-4 shadow-sm" id="btn-confirm-pay"
+                                onclick="handlePaymentSubmit()" style="font-size: 1.1rem;">
+                                Pay ₹<span id="pay-btn-amount-display">0</span>
+                            </button>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TRANSPORT TICKET MODAL -->
+    <div class="modal fade" id="transportTicketModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 shadow-lg rounded-4">
+                <div class="modal-header border-0 bg-orange text-white" style="border-radius: 20px 20px 0 0;">
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-ticket-alt fa-2x me-3 opacity-75"></i>
+                        <div>
+                            <h5 class="modal-title fw-bold mb-0">Official Electronic Ticket</h5>
+                            <small class="opacity-75" id="ticket-modal-ref">REF-...</small>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-0 bg-light">
+                    <!-- Ticket Design Container -->
+                    <div id="ticket-content" class="p-4">
+                        <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+                            <!-- Header Strip -->
+                            <div class="bg-dark text-white p-3 d-flex justify-content-between align-items-center">
+                                <span class="fw-bold fs-5 tracking-wide">TRIPZAA <span
+                                        class="fw-light opacity-75">TRAVELS</span></span>
+                                <span class="badge bg-white text-dark fw-bold px-3 py-2 rounded-pill"
+                                    id="ticket-status">CONFIRMED</span>
+                            </div>
+
+                            <!-- Main Body -->
+                            <div class="card-body p-4 bg-white">
+                                <!-- Dynamic Transport Content -->
+                                <div id="ticket-details-body">
+                                    <!-- Populated by JS -->
+                                </div>
+
+                                <hr class="my-4 border-dashed opacity-25">
+
+                                <!-- Logistics (Pickup/Drop) -->
+                                <div class="row g-4" id="ticket-logistics-row">
+                                    <!-- Populated by JS -->
+                                </div>
+                            </div>
+
+                            <!-- Footer Strip -->
+                            <div class="bg-light p-3 border-top d-flex justify-content-between text-muted small">
+                                <span><i class="fas fa-headset me-1"></i> 24/7 Support: +91 98765 43210</span>
+                                <span>Generated on <span id="ticket-gen-date">-</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 p-3 pt-0 bg-light" style="border-radius: 0 0 20px 20px;">
+                    <button type="button" class="btn btn-outline-secondary rounded-pill px-4 fw-bold"
+                        data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-orange rounded-pill px-4 fw-bold shadow-sm"
+                        onclick="downloadTicketPDF()">
+                        <i class="fas fa-file-pdf me-2"></i>Download PDF Ticket
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- [NEW] Feedback Modal -->
+    <div class="modal fade" id="feedbackModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="modal-header bg-black text-white py-3 px-4 border-0">
+                    <h5 class="modal-title fw-bold"><i class="fas fa-star text-orange me-2"></i>Share Your Feedback</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4 bg-white">
+                    <div id="feedbackPackageName" class="h6 fw-bold text-orange mb-3">Loading...</div>
+                    <form id="feedbackForm">
+                        <input type="hidden" id="feedbackBookingId">
+                        <div class="mb-4">
+                            <label class="form-label fw-bold text-black mb-2">How would you rate your overall
+                                experience?</label>
+                            <div class="star-rating d-flex gap-2">
+                                <i class="far fa-star fa-2x star-icon" data-value="1"></i>
+                                <i class="far fa-star fa-2x star-icon" data-value="2"></i>
+                                <i class="far fa-star fa-2x star-icon" data-value="3"></i>
+                                <i class="far fa-star fa-2x star-icon" data-value="4"></i>
+                                <i class="far fa-star fa-2x star-icon" data-value="5"></i>
+                            </div>
+                            <input type="hidden" id="feedbackRating" required>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label fw-bold text-black mb-2">How was your stay and
+                                accommodation?</label>
+                            <textarea class="form-control border-gray rounded-3" id="feedbackStay" rows="2"
+                                placeholder="Tell us about the hotel..."></textarea>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label fw-bold text-black mb-2">Would you recommend Tripzaa?</label>
+                            <div class="d-flex gap-4">
+                                <div class="form-check custom-radio"><input class="form-check-input" type="radio"
+                                        name="recommend" id="recYes" value="Yes" checked><label
+                                        class="form-check-label fw-semibold" for="recYes">Definitely</label></div>
+                                <div class="form-check custom-radio"><input class="form-check-input" type="radio"
+                                        name="recommend" id="recNo" value="No"><label
+                                        class="form-check-label fw-semibold" for="recNo">Maybe Next Time</label></div>
+                            </div>
+                        </div>
+                        <button type="button" class="btn-pay-now w-100 py-3" onclick="submitFeedback()">Submit Feedback
+                            <i class="fas fa-paper-plane ms-2"></i></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div id="footer-container"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../assets/js/supabaseClient.js"></script>
+
+    <script src="../assets/js/admin/booking-details-modal.js"></script>
+    <script src="../assets/js/layout-engine.js"></script>
+    <script src="../assets/js/script.js"></script>
+    <!-- Hidden Container for PDF Generation -->
+    <div id="hidden-ticket-container" style="position: absolute; left: -9999px; top: 0;">
+        <div id="premium-ticket" class="ticket-wrapper">
+            <!-- Dynamic Content will be injected here by JS -->
+        </div>
+    </div>
+
+    <script src="../assets/js/myBooking.js"></script>
+</body>
+
+</html>

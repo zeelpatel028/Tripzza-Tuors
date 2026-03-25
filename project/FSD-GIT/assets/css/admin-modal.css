@@ -1,0 +1,115 @@
+/* Premium Modal Styles - Orange/Gray/White */
+.approve-modal-header {
+    background: linear-gradient(135deg, #FF6700, #FF8F40);
+    color: white;
+    border-top-left-radius: 1rem;
+    border-top-right-radius: 1rem;
+}
+
+.approve-modal-header .btn-close {
+    filter: brightness(0) invert(1);
+}
+
+.booking-summary-box {
+    background: var(--admin-white, #ffffff);
+    border: 1px solid #f1f5f9;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.summary-title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #FF6700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+}
+
+.summary-label {
+    color: #94a3b8;
+}
+
+.summary-val {
+    font-weight: 600;
+    color: #334155;
+}
+
+.traveler-pill-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.traveler-pill {
+    background: #f1f5f9;
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    color: #334155;
+    border: 1px solid #e2e8f0;
+}
+
+.form-icon-input {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.form-icon-input i {
+    position: absolute;
+    left: 15px;
+    color: #FF6700;
+}
+
+.form-icon-input .form-control,
+.form-icon-input .form-select {
+    padding-left: 45px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    height: 48px;
+}
+
+.form-icon-input .form-control:focus {
+    border-color: #FF6700;
+    box-shadow: 0 0 0 4px rgba(255, 103, 0, 0.1);
+}
+
+.section-divider {
+    height: 1px;
+    background: radial-gradient(circle, #e2e8f0 0%, transparent 100%);
+    margin: 24px 0;
+}
+
+.btn-primary {
+    background-color: #FF6700 !important;
+    border-color: #FF6700 !important;
+}
+
+.btn-primary:hover {
+    background-color: #e65c00 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(255, 103, 0, 0.3);
+}
+
+.badge.bg-primary-subtle {
+    background-color: rgba(255, 103, 0, 0.1) !important;
+    color: #FF6700 !important;
+    border: 1px solid rgba(255, 103, 0, 0.2);
+}
+
+.text-orange {
+    color: #FF6700 !important;
+}

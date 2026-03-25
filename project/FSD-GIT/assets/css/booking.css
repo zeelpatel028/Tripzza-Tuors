@@ -1,0 +1,686 @@
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: 'Lato', sans-serif;
+    color: #0B2149;
+    /* Brand Indigo */
+    letter-spacing: -0.02em;
+}
+
+body {
+    background-color: #f8fafc;
+    font-family: 'Poppins', sans-serif;
+    color: #1e293b;
+    min-height: 100vh;
+}
+
+/* Sky & Cloud Animation Container */
+#sky {
+    position: fixed;
+    /* Fixed so it stays while scrolling */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    /* Behind everything */
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* Cloud Layers */
+.cloud-layer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 200%;
+    height: 100%;
+    background-repeat: repeat-x;
+    background-position: bottom left;
+    pointer-events: none;
+    opacity: 0.95;
+}
+
+/* Drawn Clouds (Same as Login) */
+.layer-1 {
+    height: 300px;
+    background-image:
+        radial-gradient(circle at 50% 100%, rgba(255, 255, 255, 0.5) 10%, transparent 10%),
+        radial-gradient(circle at 20% 100%, rgba(255, 255, 255, 0.5) 15%, transparent 15%),
+        radial-gradient(circle at 80% 100%, rgba(255, 255, 255, 0.5) 12%, transparent 12%);
+    background-size: 400px 300px;
+    animation: drift 60s linear infinite;
+    z-index: 1;
+    z-index: 1;
+    bottom: 0px;
+    /* Moved up */
+    /* Adjusted for full page */
+}
+
+.layer-2 {
+    height: 250px;
+    background-image:
+        radial-gradient(circle at 30% 100%, rgba(255, 255, 255, 0.7) 20%, transparent 20%),
+        radial-gradient(circle at 70% 100%, rgba(255, 255, 255, 0.7) 25%, transparent 25%);
+    background-size: 300px 250px;
+    animation: drift 40s linear infinite;
+    z-index: 2;
+    z-index: 2;
+    bottom: -20px;
+    /* Moved up */
+}
+
+.layer-3 {
+    height: 200px;
+    background-image:
+        radial-gradient(circle at 15% 100%, #ffffff 25%, transparent 25%),
+        radial-gradient(circle at 45% 90%, #ffffff 30%, transparent 30%),
+        radial-gradient(circle at 75% 100%, #ffffff 25%, transparent 25%),
+        radial-gradient(circle at 25% 100%, #ffffff 15%, transparent 15%);
+    background-size: 500px 200px;
+    animation: drift 20s linear infinite;
+    z-index: 3;
+    opacity: 1;
+    opacity: 1;
+    bottom: -40px;
+    /* Moved up */
+}
+
+@keyframes drift {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* Big Plane Takeoff Animation */
+.plane-container {
+    position: absolute;
+    z-index: 0;
+    animation: takeoff 14s linear infinite;
+    pointer-events: none;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+}
+
+.plane-container i {
+    position: absolute;
+    color: rgba(255, 255, 255, 0.2);
+    /* Slightly more visible on booking page */
+    font-size: 350px;
+    filter: drop-shadow(10px 10px 20px rgba(0, 0, 0, 0.1));
+}
+
+@keyframes takeoff {
+    0% {
+        left: -400px;
+        /* top: 20%; Removed vertical movement */
+        transform: scale(0.8);
+        opacity: 0;
+    }
+
+    5% {
+        opacity: 1;
+    }
+
+    40% {
+        left: 120%;
+        /* top: 20%; Kept same vertical position */
+        transform: scale(0.8);
+        /* Constant scale for straight flight */
+        opacity: 1;
+    }
+
+    41% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+/* Premium Redesign Styles */
+.booking-header {
+    margin-bottom: 2rem;
+}
+
+.booking-header h2 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #0B2149;
+}
+
+/* Summary Card */
+.summary-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+    margin-bottom: 24px;
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+}
+
+.sidebar-img-container {
+    width: 100%;
+    height: 250px;
+    /* Increased from 180px */
+    overflow: hidden;
+    position: relative;
+}
+
+.sidebar-img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.summary-card:hover .sidebar-img-container img {
+    transform: scale(1.05);
+}
+
+.summary-details {
+    flex-grow: 1;
+    padding: 20px;
+}
+
+.summary-details h3 {
+    font-size: 1.4rem;
+    font-weight: 800;
+    margin-bottom: 5px;
+    color: #0B2149;
+    letter-spacing: -0.5px;
+}
+
+.summary-details .location {
+    color: #FF6700;
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+}
+
+.summary-details .location i {
+    margin-right: 6px;
+}
+
+/* Enhanced Details Grid (Check-in/out) */
+.details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+    background: #f8fafc;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+}
+
+.detail-item {
+    text-align: center;
+}
+
+.detail-label {
+    font-size: 0.75rem;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.detail-value {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #1e293b;
+    white-space: nowrap;
+}
+
+.amenity-icon {
+    font-size: 1rem;
+    color: #64748b;
+    background: #f1f5f9;
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    margin-right: 8px;
+    transition: all 0.2s;
+}
+
+.amenity-icon:hover {
+    background: #e0e7ff;
+    color: #4338ca;
+    transform: translateY(-2px);
+}
+
+/* Traveler & Info Cards (Premium Review Style) */
+.traveler-card {
+    background: white;
+    border-radius: 8px;
+    /* Slightly sharper for premium feel */
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    /* Very subtle shadow */
+    margin-bottom: 20px;
+    border: 1px solid #e2e8f0;
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.traveler-card.expanded {
+    box-shadow: 0 10px 30px rgba(11, 33, 73, 0.08);
+    /* Indigo-tinted shadow */
+    border-color: #008CFF;
+    border-left: 4px solid #008CFF;
+    /* Action Blue Accent */
+}
+
+.traveler-card-header {
+    padding: 18px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    background: #fff;
+}
+
+.traveler-card-header h5 {
+    display: flex;
+    align-items: center;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 0;
+    color: #0B2149;
+}
+
+.traveler-card-header h5 i {
+    width: 24px;
+    color: #475569;
+    margin-right: 12px;
+}
+
+.traveler-card.expanded .traveler-card-header h5 i {
+    color: #008CFF;
+}
+
+.traveler-card-body {
+    padding: 0 24px 24px 24px;
+    display: none;
+    border-top: 1px solid #f1f5f9;
+    padding-top: 20px;
+}
+
+.traveler-card.expanded .traveler-card-body {
+    display: block;
+}
+
+/* Itinerary Accordion */
+.day-accordion-item {
+    border-bottom: 1px solid #f1f5f9;
+    padding: 14px 10px;
+    transition: background-color 0.2s ease;
+}
+
+.day-accordion-item:hover {
+    background-color: #f8fafc;
+}
+
+.day-accordion-item:last-child {
+    border-bottom: none;
+}
+
+.day-accordion-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+
+.day-accordion-header .text-primary {
+    color: #008CFF !important;
+    /* Action Blue */
+    font-size: 1.05rem;
+}
+
+.day-dot-static {
+    width: 12px;
+    height: 12px;
+    background: linear-gradient(135deg, #FF6600 0%, #FF9900 100%);
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(255, 102, 0, 0.2);
+}
+
+.day-accordion-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    opacity: 0;
+}
+
+.day-accordion-item.expanded .day-accordion-body {
+    max-height: 2000px;
+    /* Increased to prevent clipping */
+    opacity: 1;
+    padding-top: 10px;
+    padding-bottom: 20px;
+    /* More padding at bottom */
+}
+
+.traveler-card-header h5 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.traveler-card-body {
+    padding: 24px;
+    display: none;
+}
+
+.traveler-card.expanded .traveler-card-body {
+    display: block;
+}
+
+.form-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 6px;
+}
+
+.form-control,
+.form-select {
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    padding: 10px 14px;
+    font-size: 0.95rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #FF6700;
+    box-shadow: 0 0 0 3px rgba(255, 103, 0, 0.1);
+    outline: none;
+}
+
+/* Sidebar Sticky Layout */
+.sticky-sidebar-wrapper {
+    position: -webkit-sticky;
+    position: sticky;
+    top: 2rem;
+    height: fit-content;
+}
+
+.guidance-box {
+    background: #fff5f0;
+    border-radius: 12px;
+    padding: 24px;
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.guidance-box h4 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #0B2149;
+    margin-bottom: 16px;
+}
+
+.guidance-box .phone {
+    color: #FF6700;
+    font-size: 1.25rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* Price Summary */
+.price-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+    padding: 24px;
+    border: 1px solid #e2e8f0;
+}
+
+.price-card h5 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #0B2149;
+    margin-bottom: 24px;
+}
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    font-size: 1rem;
+    color: #64748b;
+    /* Muted label color */
+}
+
+.price-row .fw-bold {
+    color: #1e293b;
+    /* Darker value color */
+}
+
+.price-row.total {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #e2e8f0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #0B2149;
+}
+
+/* Promo Code */
+.promo-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid #e2e8f0;
+}
+
+.promo-input-group {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-apply {
+    background: #FF6700;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 0 20px;
+    font-weight: 600;
+}
+
+/* Footer Button */
+.checkout-btn-container {
+    margin-top: 32px;
+}
+
+.btn-checkout {
+    background: #FF6700;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 16px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    width: 100%;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.btn-checkout:hover {
+    background: #e65c00;
+    transform: translateY(-2px);
+}
+
+.btn-checkout:active {
+    transform: translateY(0);
+}
+
+/* --- Trip Plan & Itinerary Selection --- */
+.itinerary-selection-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+    margin-top: 10px;
+}
+
+.timeline-item-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 12px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+.timeline-item-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 16px rgba(11, 33, 73, 0.08);
+    border-color: #008CFF;
+}
+
+.timeline-item-card.selected {
+    border: 2px solid #008CFF;
+    background: #f0f7ff;
+    box-shadow: 0 4px 12px rgba(0, 140, 255, 0.15);
+}
+
+.timeline-item-card.selected::after {
+    content: '\f00c';
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #008CFF;
+    color: white;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    z-index: 2;
+}
+
+.item-img-wrapper {
+    width: 90px;
+    height: 90px;
+    border-radius: 8px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.item-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+
+.timeline-item-card:hover .item-img-wrapper img {
+    transform: scale(1.1);
+}
+
+/* Details Grid inside Cards */
+.item-details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 8px;
+}
+
+.detail-row {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.72rem;
+    color: #64748b;
+}
+
+.detail-row i {
+    width: 14px;
+    color: #475569;
+}
+
+.detail-row.full-width {
+    grid-column: span 2;
+}
+
+.item-quote {
+    font-size: 0.75rem;
+    color: #475569;
+    font-style: italic;
+    background: #f8fafc;
+    padding: 6px;
+    border-radius: 4px;
+    line-height: 1.3;
+}
+
+/* Custom Day Plan Container in booking page */
+.day-plan-container {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 24px;
+    margin-bottom: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+.day-plan-label {
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    font-weight: 800;
+    color: #1e293b;
+    margin-bottom: 12px;
+}
+
+/* Custom Day Plan Textarea */
+.day-custom-plan {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 12px;
+    resize: none;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+}
+
+.day-custom-plan:focus {
+    border-color: #008CFF;
+    box-shadow: 0 0 0 3px rgba(0, 140, 255, 0.1);
+    background-color: #fff;
+}
+
+.text-orange {
+    color: #FF6700 !important;
+}
+
+.bg-orange {
+    background-color: #FF6700 !important;
+}

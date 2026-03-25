@@ -1,0 +1,694 @@
+/* Tripzza Tours - Global Styles */
+html {
+    scroll-behavior: smooth;
+}
+
+section {
+    scroll-margin-top: 100px;
+}
+
+:root {
+    /* Goibibo-Style Premium Palette */
+    --go-indigo: #0B2149;
+    --go-blue: #2276E3;
+    --go-orange: #FF6700;
+    --go-bg: #F2F5F8;
+
+    /* Functional Mappings */
+    --primary-color: var(--go-orange);
+    --secondary-color: var(--go-blue);
+    --accent-color: var(--go-indigo);
+    --bg-light: var(--go-bg);
+
+    /* Bootstrap Overrides */
+    --bs-primary: var(--go-orange);
+    --bs-secondary: var(--go-blue);
+    --bs-info: var(--go-blue);
+    --bs-light: var(--go-bg);
+    --bs-body-bg: var(--go-bg);
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bs-body-bg);
+    color: #334155;
+}
+
+/* Add padding to pages/sections NOT using the hero overlap */
+.padding-top-global {
+    padding-top: 100px;
+}
+
+/* Ensure Home Page Hero (Carousel) touches the top if desired, or respects the padding.
+   If the user wants the "Hero Section" to have margin, this global padding works.
+   If "Hero Section" specifically refers to the tops of pages (like "Explore Our Packages"),
+   this padding will push them down correctly.
+*/
+
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    color: #1e293b;
+    /* Slate 800 - Strong Dark Heading */
+}
+
+/* Premium Text Muted Override */
+.text-muted {
+    color: #64748b !important;
+    /* Slate 500 - Cool Grey */
+}
+
+/* Goibibo-style Hero Section */
+.hero-banner-wrapper {
+    position: relative;
+    background-color: #FF6700;
+    /* Vibrant Orange like the image */
+    height: 450px;
+    /* Increased height */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 80px;
+    border-bottom-left-radius: 80% 120px;
+    border-bottom-right-radius: 80% 120px;
+    z-index: 1;
+}
+
+.hero-banner-title {
+    color: white;
+    font-size: 3rem;
+    /* Larger font */
+    font-weight: 800;
+    margin-bottom: 20px;
+    text-align: center;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.hero-container {
+    max-width: 1200px;
+    /* Increased width */
+    width: 90vw;
+    margin: -220px auto 80px;
+    /* Adjusted overlap for larger card */
+    padding: 0 20px;
+    position: relative;
+    z-index: 10;
+}
+
+.hero-carousel-card {
+    background: white;
+    border-radius: 30px;
+    /* More rounded */
+    padding: 15px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+}
+
+.hero-carousel-card #heroCarousel {
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.hero-carousel-card .carousel-item img {
+    height: 65vh !important;
+    /* Covers ~2/3 of screen height */
+    object-fit: cover;
+    border-radius: 18px;
+}
+
+/* Original Search Overlay Removed or Hidden */
+.search-overlay {
+    display: none;
+}
+
+/* Utilities */
+.object-fit-cover {
+    object-fit: cover;
+}
+
+.cursor-pointer {
+    cursor: pointer;
+}
+
+/* Card Hover Effects */
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 1rem 3rem rgba(0, 0, 0, .175) !important;
+}
+
+/* Image Hover Zoom */
+.hover-zoom {
+    overflow: hidden;
+}
+
+.hover-zoom img {
+    transition: transform 0.5s ease;
+}
+
+.hover-zoom:hover img {
+    transform: scale(1.1);
+}
+
+/* Keyframe Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 40px, 0);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+.animated {
+    animation-duration: 1s;
+    animation-fill-mode: both;
+}
+
+.fadeInUp {
+    animation-name: fadeInUp;
+}
+
+.delay-1 {
+    animation-delay: 0.2s;
+}
+
+/* Custom Spinner */
+.spinner-custom {
+    width: 40px;
+    height: 40px;
+    border: 4px solid rgba(10, 94, 215, 0.3);
+    /* Royal Blue RGB */
+    border-radius: 50%;
+    border-top-color: var(--royal-blue);
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Button Pulse Animation on Hover */
+.btn-pulse:hover {
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(10, 94, 215, 0.7);
+        /* Royal Blue RGB */
+    }
+
+    70% {
+        box-shadow: 0 0 0 10px rgba(10, 94, 215, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(10, 94, 215, 0);
+    }
+}
+
+/* ----------------------------------------------------------- */
+/* NEW ANIMATIONS FOR HOME PAGE */
+/* ----------------------------------------------------------- */
+
+/* Fade In Left */
+@keyframes fadeInLeft {
+    from {
+        opacity: 0;
+        transform: translate3d(-50px, 0, 0);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+.fadeInLeft {
+    animation-name: fadeInLeft;
+}
+
+/* Fade In Right */
+@keyframes fadeInRight {
+    from {
+        opacity: 0;
+        transform: translate3d(50px, 0, 0);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+.fadeInRight {
+    animation-name: fadeInRight;
+}
+
+/* Zoom In */
+@keyframes zoomIn {
+    from {
+        opacity: 0;
+        transform: scale3d(0.3, 0.3, 0.3);
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+.zoomIn {
+    animation-name: zoomIn;
+}
+
+/* Fade In Up (Already exists but ensuring consistency) */
+/* Re-using existing @keyframes fadeInUp */
+
+/* Animation Utility Class for JS */
+.animate-on-scroll {
+    opacity: 0;
+    /* Hidden initially */
+    transition: opacity 0.5s ease-out;
+    /* Smooth fade in fallback */
+}
+
+.animate-on-scroll.animated {
+    opacity: 1;
+    /* Animation name is applied via specific classes */
+}
+
+/* ----------------------------------------------------------- */
+/* NEW UI ENHANCEMENTS (Glassmorphism & Stats) */
+/* ----------------------------------------------------------- */
+
+/* Glass Card */
+.glass-card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px 0 rgba(31, 38, 135, 0.2);
+}
+
+/* Statistics Section */
+.stats-section {
+    position: relative;
+    background-image: url('https://images.pexels.com/photos/3769138/pexels-photo-3769138.jpeg?auto=compress&cs=tinysrgb&w=1920');
+    background-size: cover;
+    background-position: center;
+    background-attachment: scroll;
+    color: white;
+    padding: 80px 0;
+}
+
+.stats-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 1;
+}
+
+.stats-content {
+    position: relative;
+    z-index: 2;
+}
+
+.stat-item {
+    padding: 20px;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: transform 0.3s ease;
+}
+
+.stat-item:hover {
+    transform: scale(1.05);
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.stat-icon {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    color: var(--sky-blue);
+}
+
+/* Floating Input Overrides (if needed beyond Bootstrap) */
+.form-floating>.form-control:focus~label,
+.form-floating>.form-control:not(:placeholder-shown)~label {
+    color: var(--primary-color);
+    font-weight: 500;
+}
+
+.form-floating>.form-control {
+    border-radius: 10px;
+    border: 1px solid #dee2e6;
+}
+
+.form-floating>.form-control:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15);
+}
+
+
+
+/* ----------------------------------------------------------- */
+
+.footer-blue {
+    background: linear-gradient(135deg, #0f172a 0%, #0A5ED7 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Newsletter Box */
+.newsletter-box {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    margin-top: -30px;
+    /* Pull up overlap if needed, or just margin */
+}
+
+.circle-decoration {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    z-index: 1;
+}
+
+.circle-1 {
+    width: 200px;
+    height: 200px;
+    top: -50px;
+    left: -50px;
+}
+
+.circle-2 {
+    width: 150px;
+    height: 150px;
+    bottom: -30px;
+    right: -30px;
+}
+
+/* Modern Pagination */
+.pagination-modern {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 2rem;
+}
+
+.page-item-modern {
+    list-style: none;
+}
+
+.page-link-modern {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background-color: #fff;
+    color: var(--primary-color, #0A5ED7);
+    text-decoration: none;
+    font-weight: 600;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.page-link-modern:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 15px rgba(10, 94, 215, 0.2);
+    background-color: var(--light-cyan, #C9F3FF);
+    color: var(--royal-blue, #0A5ED7);
+}
+
+.page-item-modern.active .page-link-modern {
+    background: linear-gradient(135deg, var(--royal-blue, #0A5ED7) 0%, var(--ocean-blue, #0492C7) 100%);
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(10, 94, 215, 0.3);
+}
+
+.page-item-modern.disabled .page-link-modern {
+    background-color: #f8f9fa;
+    color: #cbd5e1;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+
+/* Navbar-Style Section Tabs */
+.package-tabs {
+    border: none;
+    gap: 20px;
+}
+
+.package-tabs .nav-link {
+    color: #64748b !important;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    position: relative;
+    background: transparent !important;
+    border: none !important;
+    padding: 10px 5px !important;
+}
+
+.package-tabs .nav-link:hover {
+    color: #2276E3 !important;
+}
+
+.package-tabs .nav-link.active {
+    color: #2276E3 !important;
+    font-weight: 700;
+}
+
+.package-tabs .nav-link.active::after {
+    content: '';
+    display: block;
+    width: 30px;
+    height: 3px;
+    background: #2276E3;
+    margin: 5px auto 0;
+    border-radius: 2px;
+}
+
+/* ----------------------------------------------------------- */
+/* OUR SERVICES SECTION */
+/* ----------------------------------------------------------- */
+.service-card {
+    transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+    border: 1px solid #f1f5f9;
+    cursor: pointer;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.05) !important;
+    border-color: transparent;
+}
+
+.service-card.active-service {
+    border-left: 4px solid #FF6700;
+    background-color: #fff8f3 !important;
+    box-shadow: 0 10px 20px rgba(255, 103, 0, 0.1) !important;
+}
+
+.service-card i {
+    transition: transform 0.3s ease;
+}
+
+.service-card:hover i,
+.service-card.active-service i {
+    transform: scale(1.2) rotate(5deg);
+}
+
+.service-card .badge {
+    font-weight: 500;
+    padding: 6px 12px;
+    font-size: 0.75rem;
+}
+
+.hover-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* --- VERTICAL PACKAGE CARD (NEW STYLE) --- */
+.package-card-v2 {
+    transition: all 0.3s ease;
+    background: white;
+}
+
+.package-card-v2:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1) !important;
+}
+
+.card-badge-v2 {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 4px 12px;
+    border-radius: 6px;
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 700;
+    z-index: 10;
+}
+
+.duration-badge-outline {
+    border: 1.5px solid #2276E3;
+    color: #2276E3;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+}
+
+.inclusions-grid-v3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 12px;
+}
+
+.inclusion-item {
+    font-size: 0.8rem;
+    color: #4a5568;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.inclusion-item i {
+    font-size: 0.85rem;
+    width: 14px;
+    text-align: center;
+}
+
+.sightseeing-line-v3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #0891b2;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.exclusion-note {
+    background-color: #fff7ed;
+    border-left: 3px solid #FF6700;
+    padding: 5px 8px;
+    border-radius: 4px;
+    color: #9a3412 !important;
+    font-weight: 600;
+    display: inline-block;
+}
+
+/* Premium Orange Button */
+.btn-orange {
+    background-color: #FF6700;
+    color: white;
+    border: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border-radius: 8px;
+    padding: 8px 20px;
+}
+
+.btn-orange:hover {
+    background-color: #e65c00;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 103, 0, 0.4);
+}
+
+/* Enhanced Carousel Controls */
+.carousel-control-prev,
+.carousel-control-next {
+    width: 10%;
+    z-index: 15;
+    opacity: 1;
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    background-color: rgba(0, 0, 0, 0.3);
+    padding: 2.5rem;
+    border-radius: 50%;
+    background-size: 50%;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    backdrop-filter: blur(5px);
+}
+
+.carousel-control-prev:hover .carousel-control-prev-icon,
+.carousel-control-next:hover .carousel-control-next-icon {
+    background-color: #FF6700 !important;
+    transform: scale(1.15);
+    box-shadow: 0 0 20px rgba(255, 103, 0, 0.6);
+}
+
+/* Image Zoom Effect for Cards */
+.hover-zoom-img {
+    transition: transform 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.card:hover .hover-zoom-img {
+    transform: scale(1.12);
+}
+
+/* Ensure Carousel Images are Consistent */
+#heroCarousel .carousel-item img {
+    filter: brightness(0.9);
+    transition: filter 0.3s ease;
+}
+
+#heroCarousel:hover .carousel-item img {
+    filter: brightness(1);
+}
+
+/* Booking Count Badge */
+.booking-count-badge {
+    background-color: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+    transition: all 0.3s ease;
+}
+
+.booking-count-badge:hover {
+    background-color: #f1f5f9 !important;
+    transform: scale(1.05);
+}
+
+.booking-count-badge i {
+    font-size: 0.85rem;
+}

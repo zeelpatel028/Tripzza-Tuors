@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design Your Dream Trip - Tripzaa</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/booking.css">
+    <link rel="stylesheet" href="../assets/css/customPackage.css">
+    <style>
+        /* Specific overrides for Custom Package to match Booking Theme exactly */
+        .padding-top-global {
+            padding-top: 80px;
+        }
+
+        .section-card {
+            background: white;
+            border: 1px solid #e1e4e8;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+        }
+
+        .section-title {
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            color: #FF6700;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #4a5568;
+            font-size: 0.9rem;
+        }
+
+        .form-control,
+        .form-select {
+            border-color: #cbd5e0;
+            padding: 10px 12px;
+            font-size: 0.95rem;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #FF6700;
+            box-shadow: 0 0 0 3px rgba(255, 103, 0, 0.1);
+        }
+
+        /* Sidebar Styling matches Booking.html sidebar */
+        .summary-card {
+            background: #fff;
+            border: 1px solid #e1e4e8;
+            border-radius: 12px;
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body class="bg-light padding-top-global">
+
+    <!-- Navbar Container -->
+    <div id="navbar-container"></div>
+
+    <div class="container py-5">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold" style="color: #1a202c;">Design Your Dream Journey</h2>
+            <p class="text-muted">Tell us your preferences and we'll craft the perfect itinerary.</p>
+        </div>
+
+        <form id="customPackageForm" class="needs-validation" novalidate>
+            <div class="row g-4">
+                <!-- LEFT COLUMN: Form Sections -->
+                <div class="col-lg-8">
+
+                    <!-- 1. Add Package Details -->
+                    <div class="section-card">
+                        <h4 class="section-title"><i class="fas fa-box-open"></i> Make Custome Package</h4>
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label class="form-label">Package Name</label>
+                                <input type="text" id="p_name" class="form-control"
+                                    placeholder="e.g. Magical Kashmir, Bali Paradise" required>
+                                <div class="invalid-feedback">Please provide a package name.</div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Destination City</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-white border-end-0"><i
+                                            class="fas fa-map-marker-alt text-muted"></i></span>
+                                    <input type="text" id="p_city" class="form-control border-start-0"
+                                        placeholder="e.g. Srinagar, Paris" list="destinationOptions" required>
+                                    <div class="invalid-feedback">Please select or type a destination city.</div>
+                                </div>
+                                <datalist id="destinationOptions">
+                                    <option value="Maldives">
+                                    <option value="Japan">
+                                    <option value="Switzerland">
+                                    <option value="Dubai">
+                                    <option value="Thailand">
+                                    <option value="Bali">
+                                    <option value="Paris">
+                                    <option value="London">
+                                    <option value="New York">
+                                    <option value="Singapore">
+                                    <option value="Goa">
+                                    <option value="Manali">
+                                    <option value="Kerala">
+                                    <option value="Kashmir">
+                                    <option value="Rajasthan">
+                                </datalist>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Category</label>
+                                <select id="category" class="form-select">
+                                    <option value="Domestic">Domestic</option>
+                                    <option value="International">International</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Days</label>
+                                <input type="number" id="days" class="form-control" value="5" min="1" required>
+                                <div class="invalid-feedback">Min 1 day required.</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Nights</label>
+                                <input type="number" id="nights" class="form-control" value="4" min="0" required>
+                                <div class="invalid-feedback">Cannot be negative.</div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Package Type</label>
+                                <select id="p_type" class="form-select">
+                                    <option value="Honeymoon">Honeymoon</option>
+                                    <option value="Family">Family</option>
+                                    <option value="Adventure">Adventure</option>
+                                    <option value="Leisure">Leisure</option>
+                                    <option value="Solo">Solo</option>
+                                    <option value="Religious">Religious</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Traveling Date</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-white border-end-0"><i
+                                            class="fas fa-calendar-alt text-muted"></i></span>
+                                    <input type="date" id="travel_date" class="form-control border-start-0" required>
+                                    <div class="invalid-feedback">Please select a valid future travel date.</div>
+                                </div>
+                            </div>
+
+                            <!-- New Traveler Counts -->
+                            <div class="col-md-3">
+                                <label class="form-label">Adults (12+)</label>
+                                <input type="number" id="adults" class="form-control" value="1" min="1" required>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Children (0-11)</label>
+                                <input type="number" id="children" class="form-control" value="0" min="0">
+                            </div>
+
+                            <!-- Removed Image URL and Description as requested -->
+                        </div>
+                    </div>
+
+                    <!-- . Traveler Details (Dynamic) -->
+                    <div class="section-card">
+                        <h4 class="section-title"><i class="fas fa-users"></i> Traveler Details</h4>
+                        <div id="travelerContainer">
+                            <!-- Dynamic Forms will appear here -->
+                        </div>
+                    </div>
+
+                    <!-- 3. Hotel Details (Dynamic) -->
+                    <div id="hotelDetailContainer">
+                        <!-- Hotels will appear here based on City Selection -->
+                        <div class="alert alert-light border text-center p-4">
+                            <i class="fas fa-hotel fa-2x text-muted mb-2"></i>
+                            <p class="text-muted mb-0">Select a <strong>Destination City</strong> above to see available
+                                hotels.</p>
+                        </div>
+                    </div>
+
+                    <!-- 4. Transport Details (Dynamic) -->
+                    <div id="transportDetailContainer">
+                        <!-- Transport options will appear here -->
+                        <div class="alert alert-light border text-center p-4">
+                            <i class="fas fa-bus fa-2x text-muted mb-2"></i>
+                            <p class="text-muted mb-0">Select a <strong>Destination City</strong> above to see available
+                                transport options.</p>
+                        </div>
+                    </div>
+
+                    <!-- 5. Trip Plan (Dynamic Timeline) -->
+                    <div id="tripPlanContainer">
+                        <!-- Timeline will appear here -->
+                    </div>
+
+                    <!-- 6. Special Requirements -->
+                    <div class="section-card">
+                        <h4 class="section-title"><i class="fas fa-comment-dots"></i> Special Requirements</h4>
+                        <p class="text-muted small mb-3">Tell us about any specific preferences, dietary needs, or
+                            special occasions.</p>
+                        <textarea id="spe_req" class="form-control" rows="4"
+                            placeholder="e.g. Vegetarian meals only, celebrating anniversary, airport assistance needed..."></textarea>
+                    </div>
+
+                </div>
+
+                <!-- RIGHT COLUMN: Sticky Summary -->
+                <div class="col-lg-4">
+                    <div style="position: sticky; top: 100px;">
+                        <div class="summary-card shadow-sm">
+                            <h5 class="fw-bold mb-4">Plan Summary</h5>
+
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="text-muted">Destination</span>
+                                <span class="fw-bold" id="summDest">Select...</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="text-muted">Travel Date</span>
+                                <span class="fw-bold" id="summDate">Not Set</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="text-muted">Duration</span>
+                                <span class="fw-bold"><span id="summDays">5</span> Days</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-3">
+                                <span class="text-muted">Travelers</span>
+                                <span class="fw-bold"><span id="summTravelers">2</span> Person(s)</span>
+                            </div>
+
+                            <hr style="border-style: dashed; opacity: 0.3;">
+
+                            <div class="mb-3">
+                                <!-- Budget moved to separate card -->
+                            </div>
+
+                        </div>
+                        <!-- Moved Price Summary Here -->
+                        <div id="priceSummaryContainer" class="mt-3"></div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../assets/js/supabaseClient.js"></script>
+
+
+    <!-- Project Scripts -->
+    <script src="../assets/js/layout-engine.js"></script>
+    <script src="../assets/js/script.js"></script>
+    <script type="module" src="../assets/js/customPackage.js"></script>
+
+    <!-- Simple script for dynamic summary update -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const updateSummary = () => {
+                const dest = document.getElementById('p_city').value;
+                const days = document.getElementById('days').value || 0;
+                const travelDate = document.getElementById('travel_date').value;
+
+                // Re-enable Traveler Count Logic
+                const adults = parseInt(document.getElementById('adults').value || 0);
+                const children = parseInt(document.getElementById('children').value || 0);
+                const totalTravelers = adults + children;
+
+                const priceInput = document.getElementById('per_person_price');
+                const price = priceInput ? parseInt(priceInput.value || 0) : 0;
+                // Total Budget = Price * Travelers (Estimated)
+                const totalBudget = price * totalTravelers;
+
+                document.getElementById('summDest').innerText = dest || 'Select...';
+                document.getElementById('summDate').innerText = travelDate ? new Date(travelDate).toLocaleDateString() : 'Not Set';
+                document.getElementById('summDays').innerText = days;
+
+                // Show Travelers again
+                const summTravelersElem = document.getElementById('summTravelers');
+                if (summTravelersElem) {
+                    summTravelersElem.innerText = totalTravelers;
+                    summTravelersElem.parentNode.style.display = 'flex'; // Restore display
+                }
+
+                if (document.getElementById('summBudget')) {
+                    document.getElementById('summBudget').innerText = totalBudget > 0 ? totalBudget.toLocaleString() : "TBD";
+                }
+            };
+
+            const inputs = document.querySelectorAll('input, select, textarea');
+            inputs.forEach(input => input.addEventListener('input', updateSummary));
+
+        });
+    </script>
+
+</body>
+
+</html>

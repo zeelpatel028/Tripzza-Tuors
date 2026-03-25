@@ -1,0 +1,373 @@
+@import url('https://fonts.googleapis.com/css?family=Montserrat:400,800');
+
+/* Brand Blue Theme & Base Layout */
+body {
+
+
+
+    /* Premium Mountain Top Background */
+    background: url('../images/pexels-robshumski-1903702.jpg.jpeg') no-repeat center center fixed;
+    background-size: cover;
+    font-family: 'Poppins',
+        sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+    overflow-y: auto;
+    /* Allow scrolling */
+    overflow-x: hidden;
+    position: relative;
+    color: #fff;
+}
+
+/* Dark Overlay for readability */
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: -1;
+}
+
+
+
+/* Cloud Layers Container */
+#sky {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+/* Common Cloud Layer Style */
+.cloud-layer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 200%;
+    height: 100%;
+    background-repeat: repeat-x;
+    background-position: bottom left;
+    pointer-events: none;
+    opacity: 0.95;
+}
+
+/* CSS Drawn Clouds */
+/* Layer 1 */
+.layer-1 {
+    height: 300px;
+    background-image:
+        radial-gradient(circle at 50% 100%, rgba(255, 255, 255, 0.5) 10%, transparent 10%),
+        radial-gradient(circle at 20% 100%, rgba(255, 255, 255, 0.5) 15%, transparent 15%),
+        radial-gradient(circle at 80% 100%, rgba(255, 255, 255, 0.5) 12%, transparent 12%);
+    background-size: 400px 300px;
+    animation: drift 60s linear infinite;
+    z-index: 1;
+    bottom: 100px;
+}
+
+/* Layer 2 */
+.layer-2 {
+    height: 250px;
+    background-image:
+        radial-gradient(circle at 30% 100%, rgba(255, 255, 255, 0.7) 20%, transparent 20%),
+        radial-gradient(circle at 70% 100%, rgba(255, 255, 255, 0.7) 25%, transparent 25%);
+    background-size: 300px 250px;
+    animation: drift 40s linear infinite;
+    z-index: 2;
+    bottom: 50px;
+}
+
+/* Layer 3 */
+.layer-3 {
+    height: 200px;
+    background-image:
+        radial-gradient(circle at 15% 100%, #ffffff 25%, transparent 25%),
+        radial-gradient(circle at 45% 90%, #ffffff 30%, transparent 30%),
+        radial-gradient(circle at 75% 100%, #ffffff 25%, transparent 25%),
+        radial-gradient(circle at 25% 100%, #ffffff 15%, transparent 15%);
+    background-size: 500px 200px;
+    animation: drift 20s linear infinite;
+    z-index: 3;
+    opacity: 1;
+}
+
+@keyframes drift {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* Glassmorphism Card */
+.login-glass-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    width: 400px;
+    max-width: 90%;
+    position: relative;
+    z-index: 10;
+}
+
+/* Logo Circle */
+.logo-circle {
+    width: 80px;
+    height: 80px;
+    background: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.logo-circle img {
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Glass Inputs */
+.glass-input {
+    background: rgba(255, 255, 255, 0.15) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    color: #fff !important;
+    border-radius: 10px;
+    padding: 12px 15px;
+}
+
+.glass-input::placeholder {
+    color: rgba(255, 255, 255, 0.6) !important;
+}
+
+.glass-input:focus {
+    background: rgba(255, 255, 255, 0.25) !important;
+    border-color: rgba(255, 255, 255, 0.5) !important;
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.1);
+}
+
+/* Custom Button overrides */
+.login-glass-card .btn-light {
+    border-radius: 10px;
+    color: #0A5ED7;
+    /* Brand Blue Text for contrast */
+}
+
+/* Big Plane Animation (Keep) */
+.plane-container {
+    position: absolute;
+    z-index: 0;
+    animation: takeoff 20s linear infinite;
+    pointer-events: none;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+}
+
+.plane-container i {
+    position: absolute;
+    color: rgba(255, 255, 255, 0.1);
+    font-size: 350px;
+    filter: drop-shadow(10px 10px 20px rgba(0, 0, 0, 0.1));
+}
+
+@keyframes takeoff {
+    0% {
+        left: -400px;
+        top: 80%;
+        transform: rotate(35deg) scale(0.8);
+        opacity: 0;
+    }
+
+    5% {
+        opacity: 1;
+    }
+
+    40% {
+        left: 120%;
+        top: -20%;
+        transform: rotate(35deg) scale(1.2);
+        opacity: 1;
+    }
+
+    41% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+/* Glass Modal with Blur */
+.glass-modal, .glass-card-modal {
+    background: rgba(25, 25, 35, 0.85) !important; /* Darker for better text contrast */
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 24px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+}
+
+.modal-content.glass-card-modal {
+    background: rgba(20, 20, 30, 0.9) !important;
+}
+
+.glass-card-modal .modal-header .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+.glass-modal .form-control, .glass-card-modal .form-control {
+    background: rgba(255, 255, 255, 1) !important; /* Pure white for input readability */
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    color: #1a1a1a !important; /* Dark text for light inputs */
+    border-radius: 12px;
+    padding: 12px 18px;
+    font-weight: 500;
+}
+
+.glass-modal .form-control:focus, .glass-card-modal .form-control:focus {
+    background: #ffffff !important;
+    box-shadow: 0 0 0 4px rgba(255, 103, 0, 0.2);
+    border-color: #FF6700 !important;
+}
+
+.glass-modal .form-label, .glass-card-modal .form-label {
+    color: rgba(255, 255, 255, 0.9) !important;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.x-small {
+    font-size: 0.75rem;
+}
+
+/* Radio Button Toggles */
+.btn-check:checked+.btn {
+    background-color: #FFD700 !important;
+    color: #000 !important;
+    font-weight: bold;
+    border: none;
+}
+
+/* White Inputs (from Signup Design) */
+.glass-input-white {
+    background: rgba(255, 255, 255, 0.95) !important;
+    border: 1px solid white !important;
+    color: #333 !important;
+    border-radius: 10px;
+    padding: 12px 15px;
+    font-weight: 500;
+}
+
+.glass-input-white:focus {
+    background: #ffffff !important;
+    box-shadow: 0 0 0 4px rgba(255, 165, 0, 0.3);
+    border-color: #FFA500 !important;
+}
+
+/* Orange Theme Classes */
+.text-orange {
+    color: #FFA500 !important;
+}
+
+.bg-orange {
+    background-color: #FFA500 !important;
+}
+
+.btn-orange {
+    background-color: #FFA500 !important;
+    color: white !important;
+    border: none;
+}
+
+.btn-orange:hover {
+    background-color: #FF8800 !important;
+}
+
+/* Role Buttons */
+.role-btn {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+.btn-check:checked+.role-btn {
+    background: linear-gradient(135deg, #FF6700 0%, #FF8C42 100%) !important;
+    color: white !important;
+    font-weight: bold;
+    border: none;
+    box-shadow: 0 4px 10px rgba(255, 103, 0, 0.3);
+}
+
+/* Validation Styles */
+.form-control.success {
+    border-color: #2ecc71 !important;
+    box-shadow: 0 0 0 4px rgba(46, 204, 113, 0.2) !important;
+}
+
+.form-control.error {
+    border-color: #e74c3c !important;
+    box-shadow: 0 0 0 4px rgba(231, 76, 60, 0.2) !important;
+    animation: shake 0.5s;
+}
+
+.input-feedback {
+    display: block;
+    font-size: 0.85rem;
+    margin-top: 5px;
+    font-weight: 500;
+    min-height: 20px;
+    transition: all 0.3s ease;
+}
+
+.input-feedback.error {
+    color: #ffd700;
+    /* Gold/Yellow for visibility on dark/glass backgrounds */
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.input-feedback.success {
+    color: #2ecc71;
+    visibility: hidden;
+    /* Usually don't need text for success, just green border */
+}
+
+@keyframes shake {
+    0% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-5px);
+    }
+
+    50% {
+        transform: translateX(5px);
+    }
+
+    75% {
+        transform: translateX(-5px);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}

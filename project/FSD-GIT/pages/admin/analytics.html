@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics - Tripzza Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/admin-theme.css">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f4f6f9;
+            padding-top: 0 !important;
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="d-flex min-vh-100">
+        <!-- Sidebar -->
+        <div id="sidebar-container"></div>
+
+        <!-- Main Content -->
+        <div class="flex-grow-1 p-4 main-content-modern">
+            <!-- Mobile Nav -->
+            <nav class="navbar navbar-expand-lg navbar-light bg-white rounded shadow-sm mb-4 d-md-none">
+                <div class="container-fluid">
+                    <span class="navbar-brand fw-bold">Tripzza Admin</span>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#sidebarCollapse">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="sidebarCollapse">
+                        <ul class="navbar-nav ms-auto mt-2">
+                            <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+                            <li class="nav-item"><a class="nav-link" href="bookings.html">Bookings</a></li>
+                            <li class="nav-item"><a class="nav-link" href="users.html">Users</a></li>
+                            <li class="nav-item"><a class="nav-link" href="packages.html">Packages</a></li>
+                            <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+                            <li class="nav-item"><a class="nav-link active" href="analytics.html">Analytics</a></li>
+                            <li class="nav-item"><a class="nav-link" href="messages.html">Messages</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="d-flex justify-content-between align-items-center mb-5">
+                <div>
+                    <h1 class="fw-bold text-dark mb-1" style="font-size: 2rem;">Financial Analytics</h1>
+                    <p class="text-muted mb-0">Track your platform's growth and revenue streams.</p>
+                </div>
+                <button class="btn btn-export-modern" onclick="window.print()">
+                    <i class="fas fa-file-export"></i>
+                    <span>Export Report</span>
+                </button>
+            </div>
+
+            <div class="row g-4 mb-5">
+                <div class="col-md-4">
+                    <div class="card-stats-modern">
+                        <div class="icon-soft icon-soft-orange">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <div>
+                            <span class="stat-label-modern d-block">Total Revenue</span>
+                            <h2 class="stat-value-modern" id="statTotalRev">₹0</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card-stats-modern">
+                        <div class="icon-soft icon-soft-orange">
+                            <i class="fas fa-box"></i>
+                        </div>
+                        <div>
+                            <span class="stat-label-modern d-block">Package Revenue Only</span>
+                            <h2 class="stat-value-modern" id="statPkgRev">₹0</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card-stats-modern">
+                        <div class="icon-soft icon-soft-orange">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div>
+                            <span class="stat-label-modern d-block">Avg Transaction</span>
+                            <h2 class="stat-value-modern" id="statAvgVal">₹0</h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="analytics-container">
+                <div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white">
+                    <div class="card-header bg-white border-0 pt-4 px-0">
+                        <ul class="nav nav-pills nav-pills-modern" id="analyticsTabs" role="tablist">
+                            <li class="nav-item">
+                                <button class="nav-link active" id="daily-tab" data-bs-toggle="tab"
+                                    data-bs-target="#daily">Daily</button>
+                            </li>
+                            <li class="nav-item">
+                                <button class="nav-link" id="weekly-tab" data-bs-toggle="tab"
+                                    data-bs-target="#weekly">Weekly</button>
+                            </li>
+                            <li class="nav-item">
+                                <button class="nav-link" id="monthly-tab" data-bs-toggle="tab"
+                                    data-bs-target="#monthly">Monthly</button>
+                            </li>
+                            <li class="nav-item">
+                                <button class="nav-link" id="yearly-tab" data-bs-toggle="tab"
+                                    data-bs-target="#yearly">Yearly</button>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="tab-content" id="analyticsTabsContent">
+                            <!-- Daily Tab -->
+                            <div class="tab-pane fade show active" id="daily">
+                                <div class="table-responsive">
+                                    <table class="table table-modern align-middle mb-0">
+                                        <thead>
+                                            <tr>
+                                                <th>Transaction Period</th>
+                                                <th>Bookings</th>
+                                                <th class="text-end">Total Impact</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="dailyTableBody">
+                                            <tr>
+                                                <td colspan="4" class="text-center py-5 text-orange fw-bold">No data
+                                                    available.</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <!-- Weekly Tab -->
+                            <div class="tab-pane fade" id="weekly">
+                                <div class="table-responsive">
+                                    <table class="table table-modern align-middle mb-0">
+                                        <thead>
+                                            <tr>
+                                                <th>Week Period</th>
+                                                <th>Count</th>
+                                                <th class="text-end">Grand Total</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="weeklyTableBody"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <!-- Monthly Tab -->
+                            <div class="tab-pane fade" id="monthly">
+                                <div class="table-responsive">
+                                    <table class="table table-modern align-middle mb-0">
+                                        <thead>
+                                            <tr>
+                                                <th>Month Index</th>
+                                                <th>Count</th>
+                                                <th class="text-end">Grand Total</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="monthlyTableBody"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <!-- Yearly Tab -->
+                            <div class="tab-pane fade" id="yearly">
+                                <div class="table-responsive">
+                                    <table class="table table-modern align-middle mb-0">
+                                        <thead>
+                                            <tr>
+                                                <th>Yearly Cycle</th>
+                                                <th>Count</th>
+                                                <th class="text-end">Grand Total</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="yearlyTableBody"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../../assets/js/supabaseClient.js"></script>
+    <script src="../../assets/js/layout-engine.js"></script>
+    <script src="../../assets/js/script.js"></script>
+    <script src="../../assets/js/admin/sidebar.js"></script>
+    <script src="../../assets/js/admin/analytics.js"></script>
+</body>
+
+</html>

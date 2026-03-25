@@ -1,0 +1,428 @@
+/* Professional Boarding Pass - Ultra Realistic & Print Optimized */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Libre+Barcode+39+Text&display=swap');
+
+:root {
+    --bp-orange: #FF6700;
+    --bp-dark: #1a202c;
+    --bp-gray: #718096;
+    --bp-bg: #f8f9fa;
+    --bp-width: 900px;
+    --bp-height: auto;
+    --bp-radius: 20px;
+}
+
+body {
+    background-color: var(--bp-bg);
+    font-family: 'Poppins', sans-serif;
+    color: var(--bp-dark);
+}
+
+.text-orange {
+    color: var(--bp-orange) !important;
+}
+
+.bg-orange {
+    background-color: var(--bp-orange) !important;
+}
+
+.btn-orange {
+    background-color: var(--bp-orange);
+    color: white;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.btn-orange:hover {
+    background-color: #e55a00;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 103, 0, 0.3);
+}
+
+/* Wrapper for Print Scaling */
+.mw-1000 {
+    max-width: 1000px;
+}
+
+/* -----------------------------------------------------
+   THE BOARDING PASS CONTAINER
+   ----------------------------------------------------- */
+.boarding-pass-card {
+    display: flex;
+    width: var(--bp-width);
+    min-height: 320px;
+    /* Ensure minimum height */
+    height: auto;
+    /* Fit content */
+    background: white;
+    border-radius: var(--bp-radius);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+    /* Soft professional shadow */
+    overflow: hidden;
+    position: relative;
+    page-break-inside: avoid;
+    /* Prevent print cutting */
+    border: 1px solid #eee;
+    /* Subtle border for definition */
+}
+
+/* 1. LEFT STRIP (Brand/Class) */
+.pass-strip {
+    width: 60px;
+    background: var(--bp-orange);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.pass-strip::before {
+    content: '';
+    /* Pattern Overlay */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.1) 0, rgba(255, 255, 255, 0.1) 10px, transparent 10px, transparent 20px);
+}
+
+.pass-strip span {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    color: white;
+    font-weight: 900;
+    font-size: 20px;
+    letter-spacing: 4px;
+    white-space: nowrap;
+    text-transform: uppercase;
+    opacity: 0.9;
+}
+
+/* 2. MAIN BODY */
+.pass-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    position: relative;
+}
+
+/* Background Texture */
+.pass-main::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80%;
+    height: 80%;
+    background-image: url('https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    opacity: 0.03;
+    /* Very subtle watermark */
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Header */
+.pass-header {
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px dashed #f0f0f0;
+    z-index: 1;
+}
+
+.airline-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.airline-logo i {
+    font-size: 24px;
+    color: var(--bp-orange);
+}
+
+.airline-logo .brand {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: var(--bp-dark);
+}
+
+.class-badge {
+    background: #fff0e6;
+    color: var(--bp-orange);
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+/* Body Content */
+.pass-details {
+    flex: 1;
+    padding: 20px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    z-index: 1;
+}
+
+/* Route Visual */
+.route-visual {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.city-group {
+    text-align: left;
+}
+
+.city-group.end {
+    text-align: right;
+}
+
+.city-code {
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--bp-dark);
+}
+
+.city-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--bp-gray);
+    text-transform: uppercase;
+    margin-top: 4px;
+}
+
+.flight-path {
+    flex: 1;
+    margin: 0 30px;
+    position: relative;
+    height: 2px;
+    background: #e2e8f0;
+}
+
+.flight-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(90deg);
+    background: white;
+    padding: 0 10px;
+    color: var(--bp-orange);
+    font-size: 18px;
+}
+
+/* Info Grid */
+.info-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 20px;
+}
+
+.info-item label {
+    display: block;
+    font-size: 10px;
+    color: var(--bp-gray);
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 3px;
+}
+
+.info-item span {
+    display: block;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--bp-dark);
+}
+
+.info-item.highlight span {
+    color: var(--bp-orange);
+    font-size: 22px;
+}
+
+/* Footer Barcode */
+.pass-footer {
+    padding: 15px 30px;
+    /* font-family: 'Libre Barcode 39 Text', cursive; */
+    font-size: 40px;
+    color: #333;
+    opacity: 0.8;
+    z-index: 1;
+    overflow: hidden;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.barcode-visual {
+    height: 35px;
+    background: repeating-linear-gradient(90deg, #000 0, #000 2px, transparent 2px, transparent 4px, #000 4px, #000 6px, transparent 6px, transparent 9px);
+    width: 70%;
+}
+
+/* 3. TEAR-OFF SECTION (Stub) */
+.pass-stub {
+    width: 300px;
+    background: white;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    border-left: 2px dashed #ccc;
+    /* Perforated Line */
+}
+
+/* Perforation Circles (Optional Detail) */
+.pass-stub::before,
+.pass-stub::after {
+    content: '';
+    position: absolute;
+    left: -10px;
+    width: 20px;
+    height: 20px;
+    background: var(--bp-bg);
+    /* Match body bg to look like cutout */
+    border-radius: 50%;
+    z-index: 10;
+}
+
+.pass-stub::before {
+    top: -10px;
+}
+
+.pass-stub::after {
+    bottom: -10px;
+}
+
+.stub-header {
+    background: var(--bp-orange);
+    color: white;
+    padding: 8px 15px;
+    border-radius: 6px;
+    text-align: center;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.stub-body .info-item {
+    margin-bottom: 12px;
+    border-bottom: 1px solid #f5f5f5;
+    padding-bottom: 4px;
+}
+
+.stub-body .info-item:last-child {
+    border: none;
+}
+
+.stub-body label {
+    font-size: 9px;
+}
+
+.stub-body span {
+    font-size: 14px;
+}
+
+.stub-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+/* Price Tag - Replaces QR Code */
+.price-tag {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.price-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--bp-gray);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 2px;
+}
+
+.price-value {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--bp-dark);
+    letter-spacing: -1px;
+    line-height: 1;
+}
+
+/* 4. PRINT OPTIMIZATIONS */
+@media print {
+    @page {
+        size: landscape;
+        margin: 5mm;
+    }
+
+    body {
+        margin: 0;
+        background: white !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+
+    .container {
+        width: 100% !important;
+        max-width: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    #boardingPassContainer {
+        gap: 0 !important;
+        /* Remove gap between passes */
+    }
+
+    .boarding-pass-card {
+        box-shadow: none !important;
+        border: 1px solid #ccc !important;
+        margin: 0 auto 30px auto !important;
+        /* Space between passes on page */
+        page-break-inside: avoid;
+        page-break-after: always;
+        /* Force new page for each pass or safe spacing */
+        transform: scale(0.95);
+        /* Ensure it fits */
+    }
+
+    /* Ensure background graphics print */
+    .pass-strip,
+    .pass-strip::before,
+    .class-badge,
+    .stub-header {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+}

@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Bookings - Tripzza Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/admin-theme.css">
+    <link rel="stylesheet" href="../../assets/css/admin-modal.css">
+    <link rel="stylesheet" href="../../assets/css/admin-deepdive-modal.css">
+    <style>
+        .page-title {
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin: 0;
+        }
+
+        .title-accent {
+            color: var(--brand-orange);
+        }
+
+        /* Search & Filters */
+        .filter-card {
+            background: white;
+            border: none;
+            border-radius: 1.5rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .form-control,
+        .form-select {
+            border: 1.5px solid #eee;
+            border-radius: 12px;
+            padding: 0.75rem 1rem;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--brand-orange);
+            box-shadow: 0 0 0 4px rgba(255, 107, 0, 0.1);
+        }
+
+        .input-group-text {
+            border: 1.5px solid #eee;
+            border-left: none;
+            border-radius: 0 12px 12px 0;
+        }
+
+        /* Modern Table */
+        .table-container {
+            background: white;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .table thead {
+            background-color: var(--brand-black);
+            color: white;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+        }
+
+        .table thead th {
+            padding: 1.25rem 1.5rem;
+            border: none;
+        }
+
+        .table tbody tr {
+            transition: all 0.2s ease;
+            border-bottom: 1px solid #f1f1f1;
+        }
+
+        .table tbody tr:hover {
+            background-color: rgba(255, 107, 0, 0.02);
+            transform: scale(1.002);
+        }
+
+        .table td {
+            padding: 1.25rem 1.5rem;
+            vertical-align: middle;
+        }
+
+        /* Custom Badges */
+        .badge {
+            padding: 0.5rem 0.8rem;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.75rem;
+            letter-spacing: 0.3px;
+        }
+
+        .badge-orange {
+            background: rgba(255, 107, 0, 0.1);
+            color: var(--brand-orange);
+        }
+
+        .badge-black {
+            background: rgba(26, 26, 26, 0.1);
+            color: var(--brand-black);
+        }
+
+        .badge-success-alt {
+            background: rgba(255, 107, 0, 0.1);
+            color: var(--brand-orange);
+        }
+
+        .badge-danger-alt {
+            background: rgba(26, 26, 26, 0.1);
+            color: var(--brand-black);
+        }
+
+        /* Action Buttons - Redesigned */
+        .btn-action {
+            height: 38px;
+            padding: 0 1rem;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1.5px solid #eee;
+            background: white;
+            color: var(--text-dark);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .btn-action i {
+            font-size: 0.9rem;
+        }
+
+        .btn-action:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Detail Button Style */
+        .btn-view {
+            border-color: #eee;
+            color: var(--brand-black);
+        }
+
+        .btn-view:hover {
+            background: var(--brand-black);
+            border-color: var(--brand-black);
+            color: white;
+        }
+
+        /* Confirm Button Style */
+        .btn-confirm {
+            width: 38px;
+            /* Keep icons square */
+            padding: 0;
+            border-color: #e6f7ed;
+            color: #27ae60;
+        }
+
+        .btn-confirm:hover {
+            background: var(--brand-orange);
+            border-color: var(--brand-orange);
+            color: white;
+        }
+
+        /* Cancel Button Style */
+        .btn-cancel {
+            width: 38px;
+            /* Keep icons square */
+            padding: 0;
+            border-color: #fdecea;
+            color: #c0392b;
+        }
+
+        .btn-cancel:hover {
+            background: var(--brand-black);
+            border-color: var(--brand-black);
+            color: white;
+        }
+
+        .pagination-btn {
+            border-radius: 10px;
+            padding: 0.5rem 1.25rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-outline-orange {
+            border: 2px solid var(--brand-orange);
+            color: var(--brand-orange);
+        }
+
+        .btn-outline-orange:hover {
+            background: var(--brand-orange);
+            color: white;
+        }
+
+        .accordion-button:focus {
+            box-shadow: none;
+            border-color: rgba(255, 107, 0, 0.1);
+        }
+
+        .bg-danger-subtle {
+            background-color: rgba(231, 76, 60, 0.1);
+        }
+
+        .text-danger {
+            color: #e74c3c !important;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="d-flex">
+        <!-- Sidebar -->
+        <div id="sidebar-container"></div>
+
+        <!-- Main Content -->
+        <div class="flex-grow-1 main-content-modern p-4">
+            <!-- Header -->
+            <div class="d-flex justify-content-between align-items-center mb-5">
+                <div>
+                    <h1 class="fw-bold text-dark mb-1" style="font-size: 2rem;">Manage <span
+                            class="title-accent">Bookings</span></h1>
+                    <p class="text-muted mb-0"><i class="fas fa-chart-line me-1"></i> Real-time booking management &
+                        analytics</p>
+                </div>
+                <div class="d-flex gap-3 mt-3 mt-md-0">
+                    <div class="card-stats-modern p-3 rounded-4 shadow-sm border-0 d-flex flex-column align-items-end">
+                        <small class="text-muted fw-bold text-uppercase" style="font-size: 0.65rem;">Total
+                            Volume</small>
+                        <span class="fw-bold fs-4 text-dark" id="totalVolumeDisplay">₹0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pb-5">
+                <!-- Filters & Search -->
+                <div class="filter-card border-0">
+                    <div class="row g-3 align-items-center">
+                        <div class="col-md-4">
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0"><i
+                                        class="fas fa-search text-muted"></i></span>
+                                <input type="text" class="form-control bg-light border-start-0"
+                                    placeholder="Search by ID, Name or Email..." id="searchInput"
+                                    onkeyup="fetchBookings()">
+                            </div>
+                        </div>
+                        <div class="col-md-3 ms-auto">
+                            <select class="form-select bg-light" id="statusFilter" onchange="fetchBookings()">
+                                <option value="All">All Booking Status</option>
+                                <option value="Pending">Pending Approvals</option>
+                                <option value="Confirmed">Confirmed Trips</option>
+                                <option value="Cancelled">Cancelled/Refunded</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Table Container -->
+                <div class="table-container shadow-sm">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Booking ID</th>
+                                    <th>Customer Name</th>
+                                    <th>Package Name</th>
+                                    <th>Hotel Name</th>
+                                    <th>Logistics</th>
+                                    <th>Travel Date</th>
+                                    <th>Amount</th>
+                                    <th>Traveler Count</th>
+                                    <th>Trip Status</th>
+                                    <th>Payment</th>
+                                    <th class="text-end">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bookingsTableBody">
+                                <!-- JS will populate -->
+                                <tr>
+                                    <td colspan="9" class="text-center py-5">
+                                        <div class="spinner-border text-warning" role="status"></div>
+                                        <p class="mt-2 mb-0 text-muted">Syncing with database...</p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div
+                        class="p-4 bg-light bg-opacity-50 border-top d-flex justify-content-between align-items-center">
+                        <div class="text-muted small fw-medium">
+                            Showing page <span id="currentPage" class="text-dark fw-bold">1</span> of records
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-sm btn-outline-dark pagination-btn px-4" onclick="prevPage()">
+                                <i class="fas fa-chevron-left me-1"></i> Previous
+                            </button>
+                            <button class="btn btn-sm btn-dark pagination-btn px-4" onclick="nextPage()">
+                                Next <i class="fas fa-chevron-right ms-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Details Modal (Structure handled by JS) -->
+    <div class="modal fade" id="detailsModal" tabindex="-1">
+        <!-- JS will populate the entire modal-dialog -->
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../../assets/js/supabaseClient.js"></script>
+    <script src="../../assets/js/layout-engine.js"></script>
+    <script src="../../assets/js/script.js"></script>
+    <script src="../../assets/js/admin/sidebar.js"></script>
+    <script src="../../assets/js/admin/booking-details-modal.js"></script>
+    <script src="../../assets/js/admin/bookings.js"></script>
+</body>
+
+</html>

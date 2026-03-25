@@ -1,0 +1,7 @@
+streamlit
+pandas
+supabase
+plotly
+matplotlib
+fpdf2
+

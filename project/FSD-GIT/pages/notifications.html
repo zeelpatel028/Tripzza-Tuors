@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Notifications | Tripzaa Tours</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/profile.css"> <!-- Reusing Profile Styling -->
+    <style>
+        .notif-item-card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border: 1px solid #eee;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .notif-item-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+            border-color: #FF9966;
+        }
+
+        .notif-item-card.unread {
+            background: #fffcfb;
+            border-left: 5px solid #FF6700;
+        }
+
+        .notif-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 1.2rem;
+        }
+
+        .notif-content {
+            flex-grow: 1;
+        }
+
+        .notif-title {
+            font-weight: 700;
+            margin-bottom: 2px;
+            font-size: 1rem;
+            color: #333;
+        }
+
+        .notif-msg {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .notif-time {
+            color: #999;
+            font-size: 0.75rem;
+        }
+
+        .unread-dot {
+            width: 10px;
+            height: 10px;
+            background: #FF6700;
+            border-radius: 50%;
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <div id="navbar-container"></div>
+
+    <!-- Header Section (Profile Style) -->
+    <div class="profile-header-bg">
+        <a href="profile.html" class="back-btn"><i class="fas fa-arrow-left"></i></a>
+        <i class="fas fa-bell header-illustration" style="font-size: 8rem; color: rgba(255,255,255,0.2);"></i>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container profile-content-container">
+
+        <!-- Floating Profile Card -->
+        <div class="profile-card-floating">
+            <div class="profile-avatar-large" id="sidebarAvatar">U</div>
+            <h3 class="profile-name" id="sidebarName">Loading...</h3>
+            <p class="profile-role" id="sidebarEmail">user@example.com</p>
+
+            <div class="stats-row">
+                <div class="stat-item">
+                    <span class="stat-val" id="notifCount">0</span>
+                    <span class="stat-label">Notifications</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <h4 class="section-label m-0">Recent Alerts</h4>
+            <button class="btn btn-sm btn-link text-decoration-none text-muted" onclick="loadNotifications()">
+                <i class="fas fa-sync-alt me-1"></i> Refresh
+            </button>
+        </div>
+
+        <!-- Notifications List -->
+        <div id="notificationsList">
+            <!-- Loading State -->
+            <div class="text-center py-5">
+                <div class="spinner-border text-primary"></div>
+                <p class="mt-2 text-muted">Checking for updates...</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer Container -->
+    <div id="footer-container"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../assets/js/supabaseClient.js"></script>
+    <script src="../assets/js/layout-engine.js"></script>
+    <script src="../assets/js/script.js"></script>
+    <script src="../assets/js/notifications.js"></script>
+</body>
+
+</html>

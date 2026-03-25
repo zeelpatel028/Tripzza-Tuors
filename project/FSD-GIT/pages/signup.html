@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Tripzaa Tours</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/login.css">
+</head>
+
+<body>
+
+    <!-- Cloud Background (Same as Login) -->
+    <div id="sky">
+        <div class="plane-container">
+            <i class="fas fa-plane-departure"></i>
+        </div>
+        <div class="cloud-layer layer-1"></div>
+        <div class="cloud-layer layer-2"></div>
+        <div class="cloud-layer layer-3"></div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="d-flex justify-content-center align-items-center vh-100 w-100">
+        <div class="login-glass-card p-4 text-center">
+            <!-- Header -->
+            <div class="logo-circle mx-auto mb-2">
+                <img src="../assets/images/tripzaa.png" alt="Tripzza" style="width: 50px; height: auto;">
+            </div>
+            <h3 class="fw-bold text-white mb-1">Create Account</h3>
+            <p class="text-white-50 small mb-4">Join Tripzza today</p>
+
+            <form id="signupForm">
+                <div class="mb-3 text-start">
+                    <label class="form-label text-white small fw-bold">Full Name</label>
+                    <input type="text" class="form-control glass-input-white" id="signupName" placeholder="John Doe"
+                        required>
+                </div>
+                <div class="mb-3 text-start">
+                    <label class="form-label text-white small fw-bold">Email Address</label>
+                    <input type="email" class="form-control glass-input-white" id="signupEmail"
+                        placeholder="name@example.com" required>
+                </div>
+
+                <div class="mb-3 text-start position-relative">
+                    <label class="form-label text-white small fw-bold">Password</label>
+                    <input type="password" class="form-control glass-input-white" id="signupPassword"
+                        placeholder="••••••••" required minlength="8">
+                    <div class="form-text text-white-50 small" id="passwordHelp">
+                        Must be 8+ chars with uppercase, lowercase, number.
+                    </div>
+                </div>
+                <div class="mb-3 text-start position-relative">
+                    <label class="form-label text-white small fw-bold">Confirm Password</label>
+                    <input type="password" class="form-control glass-input-white" id="signupConfirmPassword"
+                        placeholder="••••••••" required>
+                </div>
+
+
+
+                <button type="submit" class="btn btn-orange w-100 fw-bold py-2">Sign Up</button>
+            </form>
+
+            <div class="text-white small mt-4">
+                Already have an account? <a href="login.html"
+                    class="fw-bold text-decoration-underline text-orange">Login here</a>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../assets/js/supabaseClient.js"></script>
+    <script src="../assets/js/layout-engine.js"></script>
+    <script src="../assets/js/script.js"></script>
+    <script src="../assets/js/login.js"></script>
+</body>
+
+</html>

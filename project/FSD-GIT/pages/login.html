@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login / Sign Up - Tripzaa Tours</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/login.css">
+</head>
+
+<body>
+
+    <!-- Cloud Background -->
+    <div id="sky">
+        <div class="plane-container">
+            <i class="fas fa-plane-departure"></i>
+        </div>
+        <div class="cloud-layer layer-1"></div>
+        <div class="cloud-layer layer-2"></div>
+        <div class="cloud-layer layer-3"></div>
+    </div>
+
+    <div class="d-flex justify-content-center align-items-center vh-100 w-100">
+        <div class="login-glass-card p-5 text-center">
+            <!-- Logo Section -->
+            <div class="mb-4">
+                <div class="logo-circle mx-auto mb-3">
+                    <img src="../assets/images/tripzaa.png" alt="Tripzza Logo" style="width: 50px; height: auto;">
+                </div>
+                <h2 class="fw-bold text-white mb-1">Tripzza</h2>
+                <p class="text-white-50 small">Login to continue your journey</p>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm" class="d-block w-100">
+                <div class="mb-3 text-start">
+                    <label class="form-label text-white small fw-bold">Email Address</label>
+                    <input type="email" class="form-control glass-input-white" id="email" placeholder="name@example.com"
+                        required>
+                </div>
+                <div class="mb-4 text-start position-relative">
+                    <label class="form-label text-white small fw-bold">Password</label>
+                    <input type="password" class="form-control glass-input-white" id="password" placeholder="••••••••"
+                        required>
+                    <!-- Icon color adjustment might be needed, removed for now or made dark if input is white -->
+                </div>
+
+                <button type="submit" class="btn btn-orange w-100 fw-bold py-2 mb-3">Login</button>
+
+                <a href="#" class="text-white-50 text-decoration-none small d-block mb-4" data-bs-toggle="modal"
+                    data-bs-target="#forgotPasswordModal">Forgot Password?</a>
+            </form>
+
+            <!-- Sign Up Link -->
+            <div class="text-white small">
+                New here? <a href="signup.html" class="fw-bold text-decoration-underline text-orange">Create
+                    an account</a>
+            </div>
+
+            <!-- Hidden Signup Form (for structure if needed effectively later or separate page) -->
+            <!-- For now, simplifying to just Login as per image "model" request -->
+        </div>
+    </div>
+
+    <!-- Forgot Password Modal -->
+    <div class="modal fade" id="forgotPasswordModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content glass-card-modal border-0">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title fw-bold text-white w-100 text-center">Reset Password</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4 text-center">
+                    <!-- Step 1: Verify Email -->
+                    <div id="forgotStepEmail">
+                        <p class="text-white-50 small mb-4">Enter your registered email address to verify your account.
+                        </p>
+                        <div class="mb-4 text-start">
+                            <label class="form-label x-small">Email Address</label>
+                            <input type="email" class="form-control" id="forgotEmail" placeholder="name@example.com">
+                            <div id="forgotEmailError" class="text-warning x-small mt-2 d-none">
+                                <i class="fas fa-exclamation-circle me-1"></i> Email not found.
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-orange w-100 fw-bold py-3 rounded-pill"
+                            id="btnVerifyEmail">
+                            Verify Email
+                        </button>
+                    </div>
+
+                    <!-- Step 2: New Password -->
+                    <div id="forgotStepReset" class="d-none">
+                        <p class="text-white-50 small mb-4">Account verified! Please enter your new password.</p>
+                        <div class="mb-3 text-start">
+                            <label class="form-label x-small">New Password</label>
+                            <input type="password" class="form-control" id="newPassword" placeholder="••••••••">
+                        </div>
+                        <div class="mb-4 text-start">
+                            <label class="form-label x-small">Confirm New Password</label>
+                            <input type="password" class="form-control" id="confirmNewPassword" placeholder="••••••••">
+                            <div id="resetPassError" class="text-warning x-small mt-2 d-none">
+                                <i class="fas fa-exclamation-circle me-1"></i> Passwords don't match.
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-orange w-100 fw-bold py-3 rounded-pill"
+                            id="btnResetPassword">
+                            Reset Password
+                        </button>
+                    </div>
+
+                    <!-- Step 3: Success -->
+                    <div id="forgotStepSuccess" class="d-none py-4">
+                        <div class="text-orange mb-3" style="font-size: 3rem;">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h5 class="text-white fw-bold">Password Updated!</h5>
+                        <p class="text-white-50 small mb-4">You can now login with your new password.</p>
+                        <button type="button" class="btn btn-outline-light w-100 fw-bold" data-bs-dismiss="modal">
+                            Back to Login
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Supabase SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../assets/js/supabaseClient.js"></script>
+    <script src="../assets/js/layout-engine.js"></script>
+    <script src="../assets/js/script.js"></script>
+    <script src="../assets/js/login.js"></script>
+</body>
+
+</html>

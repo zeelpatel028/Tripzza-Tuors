@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Tripzza Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/admin-theme.css">
+</head>
+
+<body>
+    <div class="d-flex">
+        <!-- Sidebar -->
+        <div id="sidebar-container"></div>
+
+        <!-- Main Content -->
+        <div class="flex-grow-1 p-4 main-content-modern">
+            <div class="d-flex justify-content-between align-items-center mb-5">
+                <div>
+                    <h1 class="fw-bold text-dark mb-1" style="font-size: 2.2rem;">Command Center</h1>
+                    <p class="text-muted mb-0">Live overview of Tripzza platform operations and growth.</p>
+                </div>
+                <div class="text-end d-none d-md-block">
+                    <div class="small text-muted mb-1">Last Update</div>
+                    <div class="fw-bold" id="lastSyncTime">Just now</div>
+                </div>
+            </div>
+
+            <!-- Summary Cards -->
+            <div class="row g-4 mb-5">
+                <div class="col-md-4">
+                    <div class="card-stats-modern shadow-sm border-0">
+                        <div class="icon-soft icon-soft-orange">
+                            <i class="fas fa-users-viewfinder"></i>
+                        </div>
+                        <div>
+                            <span class="stat-label-modern d-block">Total Customers</span>
+                            <h2 class="stat-value-modern" id="statUsers">0</h2>
+                            <small class="text-success fw-bold"><i class="fas fa-arrow-up me-1"></i>0% growth</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card-stats-modern shadow-sm border-0">
+                        <div class="icon-soft icon-soft-orange">
+                            <i class="fas fa-map-location-dot"></i>
+                        </div>
+                        <div>
+                            <span class="stat-label-modern d-block">Active Bookings</span>
+                            <h2 class="stat-value-modern" id="statBookings">0</h2>
+                            <small class="text-muted">Total processed till date</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card-stats-modern shadow-sm border-0">
+                        <div class="icon-soft icon-soft-gray">
+                            <i class="fas fa-sack-dollar"></i>
+                        </div>
+                        <div>
+                            <span class="stat-label-modern d-block">Platform Revenue</span>
+                            <h2 class="stat-value-modern" id="statRevenue">₹0</h2>
+                            <small class="text-black fw-bold">Verified Earnings</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <!-- Quick Actions -->
+                <div class="col-lg-8">
+                    <div class="card border-0 shadow-sm rounded-4 h-100 overflow-hidden">
+                        <div class="card-header bg-white py-4 px-4 border-bottom border-light">
+                            <h5 class="mb-0 fw-bold d-flex align-items-center gap-2">
+                                <i class="fas fa-bolt-lightning text-warning"></i> Quick Operations
+                            </h5>
+                        </div>
+                        <div class="card-body p-4">
+                            <div class="row g-3">
+                                <div class="col-sm-6">
+                                    <a href="packages.html"
+                                        class="btn border-light-subtle bg-white w-100 py-4 rounded-4 text-start position-relative overflow-hidden group shadow-sm-hover">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <i class="fas fa-plus-circle fa-2x mb-3 text-warning"></i>
+                                                <h6 class="fw-bold mb-1 text-dark">Create New Package</h6>
+                                                <p class="small text-muted mb-0">Expand your inventory</p>
+                                            </div>
+                                            <i class="fas fa-arrow-right fa-2x opacity-10 text-dark"></i>
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="col-sm-6">
+                                    <a href="bookings.html"
+                                        class="btn border-light-subtle bg-white w-100 py-4 rounded-4 text-start group shadow-sm-hover">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <i class="fas fa-calendar-check fa-2x mb-3 text-orange"></i>
+                                                <h6 class="fw-bold mb-1 text-dark">Track Bookings</h6>
+                                                <p class="small text-muted mb-0">Monitor trip status</p>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="col-sm-6">
+                                    <a href="analytics.html"
+                                        class="btn border-light-subtle bg-white w-100 py-4 rounded-4 text-start group shadow-sm-hover">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <i class="fas fa-chart-pie fa-2x mb-3 text-dark"></i>
+                                                <h6 class="fw-bold mb-1 text-dark">Revenue Insights</h6>
+                                                <p class="small text-muted mb-0">Financial analytics</p>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="col-sm-6">
+                                    <a href="gallery.html"
+                                        class="btn border-light-subtle bg-white w-100 py-4 rounded-4 text-start group shadow-sm-hover">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <i class="fas fa-images fa-2x mb-3 text-orange"></i>
+                                                <h6 class="fw-bold mb-1 text-dark">Manage Media</h6>
+                                                <p class="small text-muted mb-0">Curate photo gallery</p>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Transactions -->
+                <div class="col-lg-4">
+                    <div class="card border-0 shadow-sm rounded-4 h-100 overflow-hidden bg-white">
+                        <div class="card-header bg-white py-4 px-4 border-bottom border-light">
+                            <h5 class="mb-0 fw-bold d-flex align-items-center gap-2">
+                                <i class="fas fa-hand-holding-dollar text-success"></i> Recent Activity
+                            </h5>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="list-group list-group-flush" id="recentTransactionsList">
+                                <!-- JS will populate -->
+                                <div class="p-5 text-center text-muted">
+                                    <div class="spinner-border spinner-border-sm text-success mb-2" role="status"></div>
+                                    <p class="small mb-0">Fetching transactions...</p>
+                                </div>
+                            </div>
+                            <div class="p-3 bg-light border-top text-center">
+                                <a href="transactions.html" class="text-decoration-none small fw-bold text-orange">
+                                    View All Transactions <i class="fas fa-arrow-right ms-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../../assets/js/supabaseClient.js"></script>
+    <script src="../../assets/js/layout-engine.js"></script>
+    <script src="../../assets/js/script.js"></script>
+    <script src="../../assets/js/admin/sidebar.js"></script>
+    <script src="../../assets/js/admin/dashboard.js"></script>
+</body>
+
+</html>

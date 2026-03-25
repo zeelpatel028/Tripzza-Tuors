@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Requests - Tripzza Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/admin-theme.css">
+    <link rel="stylesheet" href="../../assets/css/admin-modal.css">
+    <link rel="stylesheet" href="../../assets/css/admin-deepdive-modal.css">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+            background-color: #f8fafc;
+        }
+
+        :root {
+            --theme-orange: #ff6b00;
+            --theme-black: #1a1a1a;
+            --theme-gray-light: #f1f5f9;
+            --theme-gray-medium: #64748b;
+        }
+
+        /* Card Styling */
+        .request-card {
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            margin-bottom: 1.5rem;
+            background: #ffffff;
+            overflow: hidden;
+            border-left: 5px solid var(--theme-black);
+            /* Default accent */
+        }
+
+        .request-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .request-card.priority-high {
+            border-left-color: var(--theme-orange);
+        }
+
+        /* Badges */
+        .request-status-badge {
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-pending {
+            background-color: #fff7ed;
+            color: #c2410c;
+            border: 1px solid #ffedd5;
+        }
+
+        .badge-confirmed {
+            background-color: #f1f5f9;
+            color: var(--theme-black);
+            border: 1px solid #e2e8f0;
+        }
+
+        /* Info Pills */
+        .info-pill {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            height: 100%;
+            border: 1px solid #e2e8f0;
+            transition: border-color 0.2s;
+        }
+
+        .request-card:hover .info-pill {
+            border-color: #cbd5e1;
+        }
+
+        .info-pill i {
+            font-size: 1.25rem;
+            color: var(--theme-orange);
+            /* Orange Icons */
+        }
+
+        /* Buttons */
+        .btn-theme-primary {
+            background-color: var(--theme-orange);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 10px 24px;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(255, 107, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .btn-theme-primary:hover {
+            background-color: #e65100;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(255, 107, 0, 0.3);
+        }
+
+        .btn-theme-outline {
+            background-color: transparent;
+            color: var(--theme-black);
+            border: 2px solid #e2e8f0;
+            border-radius: 50px;
+            padding: 8px 20px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-theme-outline:hover {
+            border-color: var(--theme-black);
+            background-color: var(--theme-black);
+            color: white;
+        }
+
+        .btn-theme-black {
+            background-color: var(--theme-black);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 10px 24px;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .btn-theme-black:hover {
+            background-color: #000;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Message Button */
+        .btn-message-pill {
+            background-color: #f1f5f9;
+            border: none;
+            border-radius: 50px;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            color: var(--theme-black);
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        .btn-message-pill:hover {
+            background-color: #e2e8f0;
+            color: #000;
+        }
+
+        .btn-message-pill i {
+            color: var(--theme-orange);
+        }
+
+        /* Tabs */
+        .nav-pills-custom .nav-link {
+            color: var(--theme-gray-medium);
+            font-weight: 600;
+            border-radius: 30px;
+            padding: 10px 24px;
+            transition: all 0.3s;
+        }
+
+        .nav-pills-custom .nav-link.active {
+            background-color: var(--theme-black);
+            color: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .main-header-title {
+            color: var(--theme-black);
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        /* Modal Overrides */
+        .approve-modal-header {
+            background: var(--theme-black);
+            /* Black Header */
+            color: white;
+        }
+
+        .text-theme-orange {
+            color: var(--theme-orange) !important;
+        }
+
+        .text-theme-black {
+            color: var(--theme-black) !important;
+        }
+
+        /* Form Inputs Focus */
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--theme-orange);
+            box-shadow: 0 0 0 0.25rem rgba(255, 107, 0, 0.1);
+        }
+
+        /* Filter Pills */
+        .filter-btn {
+            color: var(--theme-gray-medium);
+            background: transparent;
+            border: none;
+            transition: all 0.2s ease;
+        }
+
+        .filter-btn:hover {
+            color: var(--theme-orange);
+        }
+
+        .filter-btn.active {
+            background: var(--theme-orange) !important;
+            color: white !important;
+            box-shadow: 0 4px 12px rgba(255, 107, 0, 0.2);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="d-flex min-vh-100">
+        <!-- Sidebar -->
+        <div id="sidebar-container"></div>
+
+        <!-- Main Content -->
+        <div class="flex-grow-1 main-content-modern p-4">
+            <div class="d-flex justify-content-between align-items-center mb-5">
+                <div>
+                    <h1 class="fw-bold text-dark mb-1" style="font-size: 2rem;">Booking Requests</h1>
+                    <p class="text-muted mb-0">Manage and respond to customer bookings and inquiries.</p>
+                </div>
+            </div>
+
+            <!-- Simplified Tabs -->
+            <div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white">
+                <div class="card-header bg-white border-0 pt-4 px-0">
+                    <ul class="nav nav-pills nav-pills-custom" id="requestTabs" role="tablist">
+                        <li class="nav-item">
+                            <button class="nav-link active" id="requests-tab" data-bs-toggle="tab"
+                                data-bs-target="#requests" type="button">Booking Requests</button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link" id="messages-tab" data-bs-toggle="tab" data-bs-target="#messages"
+                                type="button">Messages</button>
+                        </li>
+                    </ul>
+                </div>
+                <div class="card-body p-4">
+                    <div class="tab-content" id="requestTabsContent">
+                        <!-- Combined Requests Tab -->
+                        <div class="tab-pane fade show active" id="requests" role="tabpanel">
+                            <!-- Sub Tabs for Filtering -->
+                            <div class="d-flex gap-2 mb-4 p-2 bg-light rounded-pill d-inline-flex border">
+                                <button class="btn btn-sm rounded-pill px-4 fw-bold filter-btn active" id="filter-all"
+                                    onclick="filterRequests('all')">All Requests</button>
+                                <button class="btn btn-sm rounded-pill px-4 fw-bold filter-btn" id="filter-package"
+                                    onclick="filterRequests('package')">Standard Packages</button>
+                                <button class="btn btn-sm rounded-pill px-4 fw-bold filter-btn" id="filter-custom"
+                                    onclick="filterRequests('custom')">Custom Requests</button>
+                            </div>
+
+                            <div id="unifiedRequestsContainer" class="tab-content-container">
+                                <div class="text-center py-5">
+                                    <div class="spinner-border text-orange" role="status"></div>
+                                    <p class="mt-2 text-muted">Loading all requests...</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Messages Tab -->
+                        <div class="tab-pane fade" id="messages" role="tabpanel">
+                            <div id="messagesContainer" class="tab-content-container">
+                                <div class="text-center py-5">
+                                    <div class="spinner-border text-orange" role="status"></div>
+                                    <p class="mt-2 text-muted">Loading messages...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Message Modal -->
+    <div class="modal fade" id="notificationModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 shadow">
+                <div class="modal-header border-0 pb-0 pt-4 px-4">
+                    <h5 class="modal-title fw-bold">Send Message</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold text-muted">Recipient</label>
+                        <input type="text" id="notifUserName" class="form-control bg-light border-0 rounded-3" readonly>
+                        <input type="hidden" id="notifUserId">
+                    </div>
+                    <div class="mb-0">
+                        <label class="form-label small fw-bold text-muted">Message Content</label>
+                        <textarea id="notifMessage" class="form-control bg-light border-0 rounded-3" rows="4"
+                            placeholder="Type your response here..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 pb-4 px-4 pt-0">
+                    <button type="button" class="btn btn-light rounded-pill px-4"
+                        data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary rounded-pill px-4" id="btnSendNotif"
+                        onclick="sendNotification()">
+                        <span>Send Message</span> <i class="fas fa-paper-plane ms-2"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Traveler Management Modal -->
+    <div class="modal fade" id="travelerModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 shadow">
+                <div class="modal-header border-0 pb-0 pt-4 px-4">
+                    <h5 class="modal-title fw-bold">Manage Travelers</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <p class="text-muted small mb-4">Fill in the details for all travelers in this booking.</p>
+                    <div id="travelerFormContainer">
+                        <!-- JS will inject traveler rows here -->
+                    </div>
+                </div>
+                <div class="modal-footer border-0 pb-4 px-4 pt-0">
+                    <button type="button" class="btn btn-light rounded-pill px-4"
+                        data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary rounded-pill px-4 shadow-sm" id="btnSaveTravelers">
+                        <i class="fas fa-save me-2"></i> Save Traveler Data
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Approve Booking with Transport Modal -->
+    <div class="modal fade" id="approveModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 rounded-4 shadow-lg overflow-hidden">
+                <div class="modal-header approve-modal-header p-4 position-relative">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="bg-white bg-opacity-25 rounded-circle p-2"
+                            style="width: 45px; height: 45px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-file-signature fs-4"></i>
+                        </div>
+                        <div>
+                            <h5 class="modal-title fw-bold mb-0 text-theme-orange">Finalize Approval</h5>
+                            <p class="small mb-0 opacity-75">Review details and assign logistics</p>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4 pt-4">
+                    <!-- Summary Removed as per request -->
+                    <div id="approveBookingSummary" class="d-none"></div>
+
+                    <input type="hidden" id="approveBookingId">
+                    <input type="hidden" id="approveBookingType">
+
+                    <!-- Logistics Navigation Tabs -->
+                    <ul class="nav nav-pills nav-fill mb-4 bg-light p-1 rounded-pill" id="logisticsTabs" role="tablist">
+                        <li class="nav-item">
+                            <button class="nav-link active rounded-pill fw-bold" id="main-tab" data-bs-toggle="tab"
+                                data-bs-target="#mainTransport" type="button">
+                                <i class="fas fa-plane-departure me-2"></i>Main Journey
+                            </button>
+                        </li>
+
+                    </ul>
+
+                    <div class="tab-content" id="logisticsTabContent">
+                        <!-- 1. Main Transport Journey -->
+                        <div class="tab-pane fade show active" id="mainTransport" role="tabpanel">
+                            <div class="summary-title mb-3">
+                                <i id="iconTransportSection" class="fas fa-shuttle-van"></i> <span
+                                    id="lblTransportSection">Primary Transport Details</span>
+                            </div>
+
+                            <!-- Transport Mode Selector -->
+                            <div class="mb-3">
+                                <label class="form-label small fw-bold text-muted">Transport Mode</label>
+                                <div class="form-icon-input">
+                                    <i class="fas fa-route"></i>
+                                    <select id="selectTransportMode"
+                                        class="form-select fw-bold text-primary bg-light border-primary border-opacity-25"
+                                        style="border-style: dashed; height: 50px;"
+                                        onchange="updateTransportMode(this.value)">
+                                        <option value="Flight">Flight (Air Travel)</option>
+                                        <option value="Train">Train (Rail Travel)</option>
+                                        <option value="Bus">Bus (Road Travel)</option>
+                                        <option value="Self Arranged">No Transport / Self Arranged</option>
+                                    </select>
+                                    <input type="hidden" id="approveTransportMode" value="Flight">
+                                </div>
+                            </div>
+
+                            <!-- 1.1 FLIGHT FORM SPECIFIC -->
+                            <div id="formFlight" class="transport-form-section">
+                                <div class="mb-3">
+                                    <label class="form-label small fw-bold text-muted">Confirm Airline</label>
+                                    <div class="form-icon-input">
+                                        <i class="fas fa-plane"></i>
+                                        <input type="text" id="flightName" class="form-control"
+                                            placeholder="e.g. IndiGo">
+                                    </div>
+                                </div>
+                                <div class="row g-3 mb-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-bold text-muted">Flight Number</label>
+                                        <div class="form-icon-input">
+                                            <i class="fas fa-hashtag"></i>
+                                            <input type="text" id="flightNumber" class="form-control"
+                                                placeholder="6E-542">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-bold text-muted">Class</label>
+                                        <div class="form-icon-input">
+                                            <i class="fas fa-crown"></i>
+                                            <select id="flightClass" class="form-select">
+                                                <option value="Economy">Economy</option>
+                                                <option value="Premium Economy">Premium Economy</option>
+                                                <option value="Business">Business</option>
+                                                <option value="First Class">First Class</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- [NEW] Date & Seats -->
+                                <div class="row g-3 mb-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-bold text-muted">Departure Date</label>
+                                        <div class="form-icon-input">
+                                            <i class="fas fa-calendar-alt"></i>
+                                            <input type="date" id="flightDate" class="form-control">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-bold text-muted">Seat Numbers</label>
+                                        <div class="form-icon-input">
+                                            <i class="fas fa-chair"></i>
+                                            <input type="text" id="flightSeats" class="form-control"
+                                                placeholder="12A, 12B">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row g-3 mb-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-bold text-muted">Departure Time</label>
+                                        <div class="form-icon-input">
+                                            <i class="fas fa-plane-departure"></i>
+                                            <input type="time" id="flightDepTime" class="form-control">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-bold text-muted">Arrival Time</label>
+                                        <div class="form-icon-input">
+                                            <i class="fas fa-plane-arrival"></i>
+                                            <input type="time" id="flightArrTime" class="form-control">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row g-3 mb-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-bold text-muted">From City (Origin)</label>
+                                        <div class="form-icon-input">
+                                            <i class="fas fa-map-marker-alt"></i>
+                                            <input type="text" id="flightFrom" class="form-control"
+                                                placeholder="Origin City">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-bold text-muted">To City (Dest)</label>
+                                        <div class="form-icon-input">
+                                            <i class="fas fa-map-marker-alt"></i>
+                                            <input type="text" id="flightTo" class="form-control"
+                                                placeholder="Destination City">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row g-3 mb-3">
+                                    <div class="col-md-12">
+                                        <label class="form-label small fw-bold text-muted">Total Fare</label>
+                                        <div class="form-icon-input">
+                                            <i class="fas fa-rupee-sign"></i>
+                                            <input type="number" id="flightFare" class="form-control"
+                                                placeholder="0.00">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 1.2 TRAIN FORM SPECIFIC -->
+                            <div id="formTrain" class="transport-form-section d-none">
+                                <div class="mb-3">
+                                    <label class="form-label small fw-bold text-muted">Train Name</label>
+                                    <div class="form-icon-input">
+                                        <i class="fas fa-train"></i>
+                                        <input type="text" id="trainName" class="form-control"
+                                            placeholder="e.g. Rajdhani Express">
+                                    </div>
+                                </div>
+                                <div class="row g-3 mb-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-bold text-muted">Train Number</label>
+                                        <div class="form-icon-input">
+                                            <i class="fas fa-hashtag"></i>
+                                            <input type="text" id="trainNumber" class="form-control"
+                                                placeholder="12951">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-bold text-muted">Train Type</label>
+                                        <div class="form-icon-input">
+                                            <i class="fas fa-subway"></i>
+                                            <!-- [NEW] trainType input -->
+                                            <input type="text" id="trainType" class="form-control"
+                                                placeholder="Express/Superfast">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row g-3 mb-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-bold text-muted">Coach Class</label>
+                                        <div class="form-icon-input">
+                                            <i class="fas fa-couch"></i>
+                                            <select id="trainClass" class="form-select">
+                                                <option value="SL">Sleeper (SL)</option>
+                                                <option value="3A">3 Tier AC (3A)</option>
+                                                <option value="2A">2 Tier AC (2A)</option>
+                                                <option value="1A">First AC (1A)</option>
+                                                <option value="CC">Chair Car (CC)</option>
+                                                <option value="2S">Second Seating (2S)</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-bold text-muted">Total Fare</label>
+                                        <div class="form-icon-input">
+                                            <i class="fas fa-rupee-sign"></i>
+                                            <input type="number" id="trainFare" class="form-control" placeholder="0.00">
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- [NEW] Date & Seats for Train -->
+                                <div class="row g-3 mb-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-bold text-muted">Departure Date</label>
+                                        <div class="form-icon-input">
+                                            <i class="fas fa-calendar-alt"></i>
+                                            <input type="date" id="trainDate" class="form-control">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-bold text-muted">Seat/Berth Nos.</label>
+                                        <div class="form-icon-input">
+                                            <i class="fas fa-chair"></i>
+                                            <input type="text" id="trainSeats" class="form-control"
+                                                placeholder="B1-45, B1-46">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row g-3 mb-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-bold text-muted">Departure Time</label>
+                                        <div class="form-icon-input">
+                                            <i class="fas fa-clock"></i>
+                                            <input type="time" id="trainDepTime" class="form-control">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-bold text-muted">Arrival Time</label>
+                                        <div class="form-icon-input">
+                                            <i class="fas fa-clock"></i>
+                                            <input type="time" id="trainArrTime" class="form-control">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row g-3 mb-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-bold text-muted">From Station (Origin)</label>
+                                        <div class="form-icon-input">
+                                            <i class="fas fa-map-marker-alt"></i>
+                                            <input type="text" id="trainFrom" class="form-control"
+                                                placeholder="Origin Station">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-bold text-muted">To Station (Dest)</label>
+                                        <div class="form-icon-input">
+                                            <i class="fas fa-map-marker-alt"></i>
+                                            <input type="text" id="trainTo" class="form-control"
+                                                placeholder="Destination Station">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 1.3 BUS FORM SPECIFIC -->
+                            <div id="formBus" class="transport-form-section d-none">
+                                <div class="mb-3">
+                                    <label class="form-label small fw-bold text-muted">Bus Agency / Name</label>
+                                    <div class="form-icon-input">
+                                        <i class="fas fa-bus-alt"></i>
+                                        <input type="text" id="busName" class="form-control"
+                                            placeholder="e.g. Neeta Travels">
+                                    </div>
+                                </div>
+                                <div class="row g-3 mb-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-bold text-muted">Bus Number / Plate</label>
+                                        <div class="form-icon-input">
+                                            <i class="fas fa-hashtag"></i>
+                                            <input type="text" id="busNumber" class="form-control"
+                                                placeholder="MH-04-XX-1234">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-bold text-muted">Bus Type</label>
+                                        <div class="form-icon-input">
+                                            <i class="fas fa-adjust"></i>
+                                            <select id="busType" class="form-select">
+                                                <option value="AC Sleeper">AC Sleeper</option>
+                                                <option value="Non-AC Sleeper">Non-AC Sleeper</option>
+                                                <option value="AC Seater">AC Seater</option>
+                                                <option value="Volvo Multi-Axle">Volvo Multi-Axle</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row g-3 mb-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-bold text-muted">Bus Class</label>
+                                        <div class="form-icon-input">
+                                            <i class="fas fa-star"></i>
+                                            <!-- [NEW] busClass input -->
+                                            <input type="text" id="busClass" class="form-control"
+                                                placeholder="Luxury/Standard">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-bold text-muted">Total Fare</label>
+                                        <div class="form-icon-input">
+                                            <i class="fas fa-rupee-sign"></i>
+                                            <input type="number" id="busFare" class="form-control" placeholder="0.00">
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- [NEW] Date & Seats for Bus -->
+                                <div class="row g-3 mb-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-bold text-muted">Departure Date</label>
+                                        <div class="form-icon-input">
+                                            <i class="fas fa-calendar-alt"></i>
+                                            <input type="date" id="busDate" class="form-control">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-bold text-muted">Seat Numbers</label>
+                                        <div class="form-icon-input">
+                                            <i class="fas fa-chair"></i>
+                                            <input type="text" id="busSeats" class="form-control" placeholder="L1, L2">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row g-3 mb-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-bold text-muted">Departure Time</label>
+                                        <div class="form-icon-input">
+                                            <i class="fas fa-clock"></i>
+                                            <input type="time" id="busDepTime" class="form-control">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-bold text-muted">Arrival Time</label>
+                                        <div class="form-icon-input">
+                                            <i class="fas fa-clock"></i>
+                                            <input type="time" id="busArrTime" class="form-control">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row g-3 mb-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-bold text-muted">From City (Origin)</label>
+                                        <div class="form-icon-input">
+                                            <i class="fas fa-map-marker-alt"></i>
+                                            <input type="text" id="busFrom" class="form-control"
+                                                placeholder="Origin City">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-bold text-muted">To City (Dest)</label>
+                                        <div class="form-icon-input">
+                                            <i class="fas fa-map-marker-alt"></i>
+                                            <input type="text" id="busTo" class="form-control"
+                                                placeholder="Destination City">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2. Home to Hub (Pickup) -->
+
+
+
+                        <div class="section-divider"></div>
+
+                        <!-- [NEW] Self Arranged Note -->
+                        <div id="noteSelfArranged"
+                            class="alert alert-info rounded-4 border-0 shadow-sm d-flex align-items-center mb-4 d-none">
+                            <i class="fas fa-info-circle fa-2x me-3 text-info"></i>
+                            <div>
+                                <h6 class="fw-bold text-info mb-1">Self Arranged Transport</h6>
+                                <p class="mb-0 small text-muted">The user will handle their own transport arrangements.
+                                    You can proceed to approve this request without adding ticket details.</p>
+                            </div>
+                        </div>
+
+                        <div class="mb-0">
+                            <label class="form-label small fw-bold text-muted">Admin Note for Traveler</label>
+                            <div class="form-icon-input">
+                                <i class="fas fa-comment-dots"></i>
+                                <textarea id="approveAdminNote" class="form-control bg-light" rows="2"
+                                    placeholder="Extra info about pickup, tickets, etc."
+                                    style="padding-top: 12px;"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-0 p-4 pt-0">
+                        <button type="button" class="btn btn-light rounded-pill px-4 text-muted fw-bold"
+                            data-bs-dismiss="modal">Discard</button>
+                        <button type="button" class="btn btn-primary rounded-pill px-4 fw-bold shadow-sm"
+                            id="btnConfirmApprove" onclick="confirmApprovalWithTransport()">
+                            Confirm & Send Approval <i class="fas fa-paper-plane ms-2"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Send Notification Modal -->
+        <div class="modal fade" id="notificationModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content border-0 shadow-lg rounded-4">
+                    <div class="modal-header border-0 p-4 pb-0">
+                        <h5 class="modal-title fw-bold text-theme-black">
+                            <i class="fas fa-paper-plane me-2 text-theme-orange"></i> Send App Notification
+                        </h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body p-4">
+                        <input type="hidden" id="notifUserId">
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold text-muted">Recipient Name</label>
+                            <div class="form-icon-input">
+                                <i class="fas fa-user"></i>
+                                <input type="text" id="notifUserName" class="form-control bg-light" readonly>
+                            </div>
+                        </div>
+                        <div class="mb-0">
+                            <label class="form-label small fw-bold text-muted">Notification Message</label>
+                            <div class="form-icon-input">
+                                <i class="fas fa-comment-alt"></i>
+                                <textarea id="notifMessage" class="form-control" rows="4"
+                                    placeholder="Type your message here..."></textarea>
+                            </div>
+                            <small class="text-muted mt-2 d-block">This message will appear in the user's notification
+                                center.</small>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-0 p-4 pt-0">
+                        <button type="button" class="btn btn-light rounded-pill px-4 text-muted fw-bold"
+                            data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn btn-theme-primary rounded-pill px-4 fw-bold shadow-sm"
+                            id="btnSendNotif" onclick="sendNotification()">
+                            Send Notification <i class="fas fa-share ms-2"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script src="../../assets/js/supabaseClient.js"></script>
+        <script src="../../assets/js/layout-engine.js"></script>
+        <script src="../../assets/js/script.js"></script>
+        <script src="../../assets/js/admin/sidebar.js"></script>
+        <script src="../../assets/js/admin/booking-details-modal.js"></script>
+        <script src="../../assets/js/admin/requests.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Packages - Tripzaa Tours</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/packages.css">
+</head>
+
+<body class="padding-top-global">
+    <div id="navbar-container"></div>
+
+    <!-- Top Modern Bar (Airbnb Style) -->
+    <div class="top-search-bar border-bottom sticky-top">
+        <div class="container pb-1">
+            <div class="row align-items-center g-3">
+                <!-- Search Pill -->
+                <div class="col-lg-8 mx-auto">
+                    <div class="search-pill shadow-sm border rounded-pill d-flex align-items-center bg-white">
+                        <div class="flex-grow-1 d-flex align-items-center">
+                            <i class="fas fa-search text-primary ms-3 me-2"></i>
+                            <input type="text" class="form-control border-0 shadow-none py-2" id="searchPackageInput"
+                                placeholder="Where would you like to go? (e.g. Goa, Manali, Bali)">
+                        </div>
+                        <button
+                            class="btn btn-primary rounded-pill d-flex align-items-center justify-content-center px-4 py-2 me-1 fw-bold">
+                            Search
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid px-lg-5 py-4">
+        <div class="row g-4">
+            <!-- Sidebar Filters (280px wide on desktop) -->
+            <aside class="col-lg-3 d-none d-lg-block">
+                <div class="filters-sidebar sticky-top-custom">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h6 class="fw-bold mb-0">Filters</h6>
+                        <button class="btn btn-link btn-sm text-decoration-none p-0 text-primary fw-bold"
+                            id="clearAllFilters">CLEAR ALL</button>
+                    </div>
+
+                    <div class="accordion accordion-flush custom-filter-accordion border-top" id="filterAccordion">
+                        <!-- Duration Filter -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseDuration">
+                                    Duration (in Nights)
+                                </button>
+                            </h2>
+                            <div id="collapseDuration" class="accordion-collapse collapse show">
+                                <div class="accordion-body">
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input filter-checkbox" type="checkbox" value="1-3"
+                                            id="dur1">
+                                        <label class="form-check-label" for="dur1">1 to 3 Nights</label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input filter-checkbox" type="checkbox" value="4-6"
+                                            id="dur2">
+                                        <label class="form-check-label" for="dur2">4 to 6 Nights</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input filter-checkbox" type="checkbox" value="7+"
+                                            id="dur3">
+                                        <label class="form-check-label" for="dur3">7+ Nights</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Package Type Filter -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapsePackageType">
+                                    Package Type
+                                </button>
+                            </h2>
+                            <div id="collapsePackageType" class="accordion-collapse collapse">
+                                <div class="accordion-body">
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input filter-checkbox type-filter" type="checkbox"
+                                            value="Holiday" id="type1">
+                                        <label class="form-check-label" for="type1">Holiday</label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input filter-checkbox type-filter" type="checkbox"
+                                            value="Honeymoon" id="type2">
+                                        <label class="form-check-label" for="type2">Honeymoon</label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input filter-checkbox type-filter" type="checkbox"
+                                            value="Adventure" id="type3">
+                                        <label class="form-check-label" for="type3">Adventure</label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input filter-checkbox type-filter" type="checkbox"
+                                            value="Cultural" id="type4">
+                                        <label class="form-check-label" for="type4">Cultural</label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input filter-checkbox type-filter" type="checkbox"
+                                            value="Luxury" id="type5">
+                                        <label class="form-check-label" for="type5">Luxury</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input filter-checkbox type-filter" type="checkbox"
+                                            value="Family" id="type6">
+                                        <label class="form-check-label" for="type6">Family</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Category Filter -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseCategory">
+                                    Category
+                                </button>
+                            </h2>
+                            <div id="collapseCategory" class="accordion-collapse collapse">
+                                <div class="accordion-body">
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input filter-checkbox cat-filter" type="checkbox"
+                                            value="Heritage" id="cat1">
+                                        <label class="form-check-label" for="cat1">Heritage</label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input filter-checkbox cat-filter" type="checkbox"
+                                            value="Beach" id="cat2">
+                                        <label class="form-check-label" for="cat2">Beach</label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input filter-checkbox cat-filter" type="checkbox"
+                                            value="International" id="cat3">
+                                        <label class="form-check-label" for="cat3">International</label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input filter-checkbox cat-filter" type="checkbox"
+                                            value="Religious" id="cat4">
+                                        <label class="form-check-label" for="cat4">Religious</label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input filter-checkbox cat-filter" type="checkbox"
+                                            value="Mountains" id="cat5">
+                                        <label class="form-check-label" for="cat5">Mountains</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input filter-checkbox cat-filter" type="checkbox"
+                                            value="Nature" id="cat6">
+                                        <label class="form-check-label" for="cat6">Nature</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Hotel Category -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseHotels">
+                                    Hotel Category
+                                </button>
+                            </h2>
+                            <div id="collapseHotels" class="accordion-collapse collapse">
+                                <div class="accordion-body">
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input filter-checkbox star-filter" type="checkbox"
+                                            value="5" id="h5">
+                                        <label class="form-check-label" for="h5">5 Star Hotels</label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input filter-checkbox star-filter" type="checkbox"
+                                            value="4" id="h4">
+                                        <label class="form-check-label" for="h4">4 Star Hotels</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input filter-checkbox star-filter" type="checkbox"
+                                            value="3" id="h3">
+                                        <label class="form-check-label" for="h3">3 Star Hotels</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Budget Filter -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseBudget">
+                                    Budget (per person)
+                                </button>
+                            </h2>
+                            <div id="collapseBudget" class="accordion-collapse collapse show">
+                                <div class="accordion-body">
+                                    <div class="price-range-ui pt-2">
+                                        <div class="d-flex justify-content-between mb-2">
+                                            <span class="text-muted small">₹0</span>
+                                            <span class="text-muted small">₹<span
+                                                    id="maxPriceLabel">500,000</span></span>
+                                        </div>
+                                        <input type="range" class="form-range" id="priceRangeSlider" min="0"
+                                            max="500000" step="5000" value="500000">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Content Grid -->
+            <main class="col-lg-9">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h5 class="fw-bold mb-0">Best Travel Packages</h5>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-sm btn-outline-secondary rounded-pill d-lg-none" type="button"
+                            data-bs-toggle="offcanvas" data-bs-target="#mobileFilters">
+                            <i class="fas fa-filter me-1"></i>Filters
+                        </button>
+                    </div>
+                </div>
+
+                <div id="packagesContainer" class="packages-grid">
+                    <!-- Cards will be injected by JS -->
+                </div>
+
+                <!-- Modern Pagination -->
+                <nav aria-label="Package pagination" class="mt-5 py-4">
+                    <ul class="pagination-modern justify-content-center" id="paginationContainer">
+                    </ul>
+                </nav>
+            </main>
+        </div>
+    </div>
+
+    <!-- Roadmap Modal -->
+    <div class="modal fade" id="roadmapModal" tabindex="-1" aria-labelledby="roadmapModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content rounded-4 border-0 shadow-lg">
+                <div class="modal-header border-bottom-0 bg-primary text-white rounded-top-4">
+                    <h5 class="modal-title fw-bold" id="roadmapModalTitle">Package Itinerary</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4" id="roadmapModalBody">
+                    <!-- Dynamic timeline content -->
+                </div>
+                <div class="modal-footer border-top-0">
+                    <button type="button" class="btn btn-secondary rounded-pill" data-bs-dismiss="modal">Close</button>
+                    <a href="booking.html" id="roadmapBookBtn" class="btn btn-primary rounded-pill px-4">Proceed to
+                        Book</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="footer-container"></div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../assets/js/supabaseClient.js"></script>
+    <script src="../assets/js/layout-engine.js"></script>
+    <script src="../assets/js/script.js"></script>
+    <script src="../assets/js/booking.js"></script>
+
+    <script src="../assets/js/package.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,262 @@
+<!-- Reusable Navbar Component -->
+<style>
+    /* Navbar Custom Styles */
+    /* Navbar Animation */
+    @keyframes slideDown {
+        from {
+            transform: translateY(-100%);
+            opacity: 0;
+        }
+
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+
+    .navbar-glass {
+        background: white !important;
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        padding: 10px 0;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        animation: slideDown 0.8s ease-out forwards;
+    }
+
+    /* Transparency mode (for Home page top only) */
+    .navbar-transparent:not(.scrolled) {
+        background: transparent !important;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        box-shadow: none;
+        border-bottom: none;
+        padding: 20px 0;
+    }
+
+    /* Logo Animation */
+    @keyframes floatLogo {
+        0% {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-5px);
+        }
+
+        100% {
+            transform: translateY(0);
+        }
+    }
+
+    .navbar-brand img {
+        height: 40px;
+        width: 40px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        animation: floatLogo 3s ease-in-out infinite;
+        /* Continuous floating animation */
+    }
+
+    .navbar-brand:hover img {
+        transform: scale(1.1) rotate(5deg);
+        border-color: #fff;
+        transition: all 0.3s ease;
+    }
+
+    .navbar-brand span {
+        font-family: 'Poppins', sans-serif;
+        color: #0B2149;
+        /* Dark Indigo by default */
+        font-weight: 700;
+        font-size: 1.5rem;
+        margin-left: 10px;
+        transition: all 0.3s ease;
+    }
+
+    .navbar-transparent:not(.scrolled) .navbar-brand span {
+        color: white;
+        /* White on transparent mode */
+    }
+
+    .navbar-brand:hover span {
+        color: #FF6700;
+    }
+
+    /* Navigation Links */
+    .navbar-nav .nav-link {
+        color: #475569 !important;
+        /* Grey text by default */
+        font-weight: 500;
+        font-size: 0.95rem;
+        padding: 8px 10px !important;
+        margin: 0 2px;
+        transition: all 0.3s ease;
+        position: relative;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .navbar-transparent:not(.scrolled) .navbar-nav .nav-link {
+        color: rgba(255, 255, 255, 0.9) !important;
+        /* White on transparent */
+    }
+
+    .navbar-nav .nav-link:hover {
+        color: #FF6700 !important;
+    }
+
+    /* Active Link Underline Effect */
+    .navbar-nav .nav-link.active {
+        color: #FF6700 !important;
+        font-weight: 700;
+    }
+
+    .navbar-transparent:not(.scrolled) .navbar-nav .nav-link.active {
+        color: white !important;
+    }
+
+    .navbar-nav .nav-link.active::after {
+        content: '';
+        display: block;
+        width: 30px;
+        height: 3px;
+        background: #2276E3;
+        margin: 5px auto 0;
+        border-radius: 2px;
+    }
+
+    /* Buttons */
+    .btn-profile-navbar {
+        border: 1px solid #ddd;
+        background: rgba(255, 255, 255, 0.05);
+        color: #475569;
+        transition: all 0.3s ease;
+    }
+
+    .navbar-transparent:not(.scrolled) .btn-profile-navbar {
+        border-color: rgba(255, 255, 255, 0.4);
+        color: white;
+    }
+
+    .btn-profile-navbar .user-name-text {
+        color: inherit;
+    }
+
+    .btn-custom-package {
+        background-color: #FF6700;
+        /* Orange Button */
+        color: white;
+        border: none;
+        font-weight: 600;
+        font-size: 0.9rem;
+        box-shadow: 0 4px 6px rgba(255, 103, 0, 0.2);
+        transition: all 0.3s ease;
+    }
+
+    .btn-custom-package:hover {
+        transform: translateY(-2px);
+        background-color: #E65100;
+        color: white;
+        box-shadow: 0 6px 12px rgba(255, 103, 0, 0.3);
+    }
+
+    .btn-login {
+        background-color: white;
+        color: #FF6700;
+        border: 1px solid #FF6700;
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+    }
+
+    .navbar-transparent:not(.scrolled) .btn-login {
+        background-color: rgba(255, 255, 255, 0.2);
+        color: white;
+        border-color: white;
+    }
+
+    .btn-login:hover {
+        transform: translateY(-2px);
+        background-color: #FF6700;
+        color: white;
+        box-shadow: 0 4px 6px rgba(255, 103, 0, 0.2);
+    }
+
+    /* Responsive */
+    @media (max-width: 991px) {
+        .navbar-collapse {
+            background: white;
+            padding: 20px;
+            margin-top: 15px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .navbar-brand span {
+            color: #0B2149 !important;
+        }
+
+        .navbar-nav .nav-link {
+            color: #475569 !important;
+            padding: 12px 0 !important;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .navbar-nav .nav-link.active {
+            color: #FF6700 !important;
+        }
+    }
+</style>
+
+<nav class="navbar navbar-expand-lg fixed-top navbar-glass navbar-light">
+    <div class="container-fluid px-5"> <!-- Wider container for that spread out look -->
+        <!-- Logo -->
+        <a href="index.html" class="navbar-brand d-flex align-items-center">
+            <!-- Icon/Logo -->
+            <img src="assets/images/tripzaa.png" alt="Tripzaa Tours" class="me-2 rounded-circle"
+                style="height: 50px; width: 50px; object-fit: cover; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1)); border: 2px solid #FF6700;">
+            <span>Tripzaa Tours</span>
+        </a>
+
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <!-- Centered Links -->
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html"><i class="fas fa-home me-1"></i> Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="pages/packages.html"><i class="fas fa-box-open me-1"></i> Packages</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html#our-services"><i class="fas fa-concierge-bell me-1"></i>
+                        Services</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html#about"><i class="fas fa-info-circle me-1"></i> About</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html#contact-us"><i class="fas fa-envelope me-1"></i> Contact</a>
+                </li>
+
+            </ul>
+
+            <!-- Right Side Buttons -->
+            <div class="d-flex gap-3 align-items-center" id="nav-auth-section">
+                <a href="javascript:void(0)"
+                    onclick="window.checkLoginAndRedirect('pages/customPackage.html', 'customize a package')"
+                    class="btn btn-custom-package rounded-pill px-4">
+                    Customize Package
+                </a>
+                <a href="pages/login.html" class="btn btn-login rounded-pill px-4">
+                    Login
+                </a>
+            </div>
+        </div>
+    </div>
+</nav>
